@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Deutsch A2 Mastery — Complete Syllabus &amp; Goethe Exam Prep</title>
+  <title>Deutsch A2 Mastery — telc A2 Complete Study App</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -22,6 +22,32 @@
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+
+    body.dark-mode { background:#0b1220 !important; color:#e5e7eb !important; color-scheme:dark; }
+    body.dark-mode .bg-white { background:#111c2e !important; }
+    body.dark-mode .bg-slate-50, body.dark-mode .bg-slate-100 { background:#172337 !important; }
+    body.dark-mode .bg-slate-200 { background:#26364d !important; }
+    body.dark-mode .bg-amber-50, body.dark-mode .bg-amber-50\/70 { background:#352b18 !important; }
+    body.dark-mode .bg-emerald-50 { background:#12352d !important; }
+    body.dark-mode .bg-rose-50 { background:#3b1f2a !important; }
+    body.dark-mode .bg-sky-50 { background:#142f42 !important; }
+    body.dark-mode .text-slate-900, body.dark-mode .text-slate-800, body.dark-mode .text-slate-700 { color:#e5e7eb !important; }
+    body.dark-mode .text-slate-600, body.dark-mode .text-slate-500, body.dark-mode .text-slate-400 { color:#aebbd0 !important; }
+    body.dark-mode .text-emerald-800, body.dark-mode .text-emerald-700 { color:#86efac !important; }
+    body.dark-mode .text-rose-700, body.dark-mode .text-rose-800 { color:#fda4af !important; }
+    body.dark-mode .text-sky-800 { color:#7dd3fc !important; }
+    body.dark-mode .border-slate-100, body.dark-mode .border-slate-200, body.dark-mode .border-amber-200 { border-color:#304158 !important; }
+    body.dark-mode .border-slate-300 { border-color:#475569 !important; }
+    body.dark-mode input, body.dark-mode textarea, body.dark-mode select { background:#0b1220 !important; color:#e5e7eb !important; border-color:#475569 !important; }
+    body.dark-mode .hover\:bg-slate-100:hover, body.dark-mode .hover\:bg-slate-200:hover { background:#26364d !important; }
+    body.dark-mode .bg-slate-50\/70 { background:rgba(23,35,55,.92) !important; }
+    body.dark-mode .bg-emerald-50\/70 { background:#12352d !important; }
+    body.dark-mode .bg-white\/10 { background:rgba(255,255,255,.12) !important; }
+    body.dark-mode .text-slate-950 { color:#0b1220 !important; }
+    body.dark-mode .bg-slate-800 { background:#0f1929 !important; }
+    body.dark-mode .bg-slate-900 { background:#080e18 !important; }
+    body.dark-mode #confirm-modal > div { background:#111c2e !important; }
+    body.dark-mode ::placeholder { color:#8392a9 !important; opacity:1; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
@@ -39,7 +65,7 @@
           <div class="w-9 h-9 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center font-extrabold text-sm shrink-0 shadow-sm">A2</div>
           <div class="min-w-0">
             <h1 class="text-base sm:text-lg font-bold text-slate-900 truncate">Deutsch A2 Mastery</h1>
-            <p class="text-xs text-slate-500 hidden sm:block truncate">Complete CEFR A2 Syllabus &amp; Goethe-Zertifikat Prep</p>
+            <p class="text-xs text-slate-500 hidden sm:block truncate">A2 German course &amp; telc Deutsch A2 practice</p>
           </div>
         </button>
       </div>
@@ -53,6 +79,7 @@
           <span id="header-progress-text" class="text-xs font-bold text-slate-800">0%</span>
         </div>
 
+        <button id="theme-toggle-btn" type="button" aria-label="Switch color theme" class="px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">🌙 Dark</button>
         <button id="nav-dashboard-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
           Overview
         </button>
@@ -73,8 +100,8 @@
     <aside id="chapter-sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-72 bg-white border-r border-slate-200 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col shrink-0 h-[calc(100vh-4.375rem)] lg:h-auto lg:min-h-[calc(100vh-4.375rem)]">
       <div class="p-4 border-b border-slate-100 flex items-center justify-between">
         <div>
-          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">12-Chapter Syllabus (Netzwerk neu A2)</h2>
-          <p id="sidebar-completed-count" class="text-xs text-slate-600 mt-0.5 font-medium">0 / 50 modules completed</p>
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">12-Chapter A2 Syllabus</h2>
+          <p id="sidebar-completed-count" class="text-xs text-slate-600 mt-0.5 font-medium">0 / 60 skills completed</p>
         </div>
         <button id="close-sidebar-btn" type="button" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100" aria-label="Close menu">
           <i data-lucide="x" class="w-4 h-4"></i>
@@ -112,13 +139,13 @@
 
   <script>
     // =========================================================================
-    // COMPLETE GERMAN A2 SYLLABUS DATA (10 CHAPTERS x 5 MODULES)
+    // COMPLETE GERMAN A2 SYLLABUS DATA (12 CHAPTERS x 5 SKILLS)
     // =========================================================================
     const CHAPTERS = [
       {
         id: 1,
         title: "Und was machst du? (Ich & Meine Welt)",
-        subtitle: "Netzwerk Lektion 1 • Personal Info, Perfekt & Name + -s",
+        subtitle: "A2 Topic • Personal Info, Perfekt & Name + -s",
         grammarTitle: "Perfekt, „weil“ & Genitiv mit Namen (Annas Buch)",
         grammarSummary: "In subordinate clauses introduced by weil (because), da (since), or dass (that), the conjugated verb moves to the very end of the clause. Use Perfekt (haben/sein + Partizip II) to talk about past events.",
         grammarTable: [
@@ -142,7 +169,7 @@
           { de: "die Heimat", en: "homeland / home", ex: "Indien ist meine Heimat." }
         ],
         reading: {
-          type: "Goethe A2 Lesen Teil 3 — E-Mail",
+          type: "A2 reading practice — E-Mail",
           title: "Eine E-Mail von Lukas",
           text: "Liebe Maria,\n\nwie geht es dir? Entschuldige bitte, dass ich so lange nicht geschrieben habe. Letzten Monat bin ich mit meiner Familie nach Köln umgezogen, weil meine Frau dort eine neue Stelle als Ärztin bekommen hat. Der Umzug war ziemlich anstrengend, aber jetzt fühlen wir uns in der neuen Wohnung sehr wohl. Unsere Kinder gehen schon in die neue Schule und haben bereits Freunde gefunden. Am Wochenende machen wir eine kleine Einweihungsparty. Hast du am Samstagabend Zeit? Wir würden uns sehr freuen, wenn du kommst!\n\nHerzliche Grüße\nLukas",
           questions: [
@@ -153,7 +180,7 @@
           ]
         },
         listening: {
-          type: "Goethe A2 Hören Teil 1 — Sprachnachricht",
+          type: "A2 listening practice — Sprachnachricht",
           title: "Nachricht auf der Mailbox",
           lines: [
             { speaker: "Julia", text: "Hallo Tim, hier ist Julia! Ich rufe wegen Samstag an." },
@@ -170,7 +197,7 @@
           ]
         },
         writing: {
-          type: "Goethe A2 Schreiben Teil 2 — E-Mail (30–40 Wörter)",
+          type: "A2 writing practice — E-Mail (30–40 Wörter)",
           prompt: "Ihr Freund Max möchte wissen, wie es Ihnen in Ihrem neuen Deutschkurs geht. Schreiben Sie eine E-Mail an Max:",
           points: [
             "Wann und wo ist der Kurs?",
@@ -183,8 +210,8 @@
           model: "Lieber Max,\nmein neuer Deutschkurs findet montags und mittwochs in der Sprachschule statt. Die Lehrerin ist sehr geduldig und die anderen Teilnehmer sind total freundlich. Nach dem Kurs trinken wir oft zusammen Kaffee und üben Deutsch. Bis bald!\nViele Grüße"
         },
         speaking: {
-          type: "Goethe A2 Sprechen Teil 1 — Fragen zur Person",
-          task: "In Part 1 of the Goethe A2 Speaking exam, you draw 4 word cards and ask your partner questions, then answer their questions about yourself.",
+          type: "telc speaking Part 1 practice — Fragen zur Person",
+          task: "In Part 1 of the telc A2 Speaking exam, you draw 4 word cards and ask your partner questions, then answer their questions about yourself.",
           cards: ["Wohnort?", "Familie?", "Beruf / Studium?", "Sprachen?"],
           redemittel: [
             { de: "Wo wohnen Sie und seit wann?", en: "Where do you live and since when?" },
@@ -198,7 +225,7 @@
       {
         id: 2,
         title: "Nach der Schulzeit & Alltag",
-        subtitle: "Netzwerk Lektion 2 • Präteritum Modalverben & Alltag",
+        subtitle: "A2 Topic • Präteritum Modalverben & Alltag",
         grammarTitle: "Reflexive & Trennbare Verben",
         grammarSummary: "Reflexive verbs use reflexive pronouns (mich, dich, sich, uns, euch, sich). Separable verbs (aufstehen, einkaufen, fernsehen) split their prefix to the end of the main clause.",
         grammarTable: [
@@ -222,7 +249,7 @@
           { de: "regelmäßig", en: "regularly", ex: "Ich treibe regelmäßig Sport." }
         ],
         reading: {
-          type: "Goethe A2 Lesen Teil 1 — Zeitungsartikel",
+          type: "A2 reading practice — Zeitungsartikel",
           title: "Sport im Stadtpark",
           text: "Immer mehr Menschen in Hamburg treiben am Morgen Sport im Stadtpark. Jeden Dienstag und Donnerstag um 7:00 Uhr bietet der Sportverein „Aktiv“ ein kostenloses Training an. „Viele Berufstätige haben abends keine Energie mehr“, erklärt Trainerin Anna Weber. „Deshalb treffen wir uns vor der Arbeit.“ Alle Teilnehmer brauchen nur bequeme Kleidung und eine Flasche Wasser. Bei starkem Regen findet das Training in der Sporthalle statt. Eine Anmeldung ist nicht nötig.",
           questions: [
@@ -233,7 +260,7 @@
           ]
         },
         listening: {
-          type: "Goethe A2 Hören Teil 4 — Radiointerview",
+          type: "A2 listening practice — Radiointerview",
           title: "Interview über Hobbys",
           lines: [
             { speaker: "Moderator", text: "Willkommen bei Radio Welle! Heute sprechen wir mit Felix über sein ungewöhnliches Hobby." },
@@ -251,7 +278,7 @@
           ]
         },
         writing: {
-          type: "Goethe A2 Schreiben Teil 1 — Kurznachricht / SMS (20–30 Wörter)",
+          type: "A2 writing practice — Kurznachricht / SMS (20–30 Wörter)",
           prompt: "Sie können heute Abend nicht zum Sporttraining kommen. Schreiben Sie eine kurze Nachricht an Ihren Freund Paul:",
           points: [
             "Warum können Sie nicht kommen?",
@@ -264,7 +291,7 @@
           model: "Hallo Paul, es tut mir sehr leid, aber ich kann heute Abend leider nicht zum Training kommen, weil ich lange arbeiten muss. Wollen wir uns am Freitag um 18 Uhr treffen? Viele Grüße!"
         },
         speaking: {
-          type: "Goethe A2 Sprechen Teil 2 — Monolog (Alltag & Freizeit)",
+          type: "A2 speaking warm-up — personal response (Alltag & Freizeit)",
           task: "In Part 2, you receive a topic card with 4 points and speak freely for about 1–2 minutes about your own life.",
           cards: ["Was machen Sie am Wochenende?", "Welchen Sport treiben Sie?", "Wann haben Sie Freizeit?", "Mit wem verbringen Sie Ihre Freizeit?"],
           redemittel: [
@@ -279,7 +306,7 @@
       {
         id: 3,
         title: "Immer online? & Wohnen",
-        subtitle: "Netzwerk Lektion 3 & 10 • Medien, Wohnen & Wechselpräpositionen",
+        subtitle: "A2 Topic • Medien, Wohnen & Wechselpräpositionen",
         grammarTitle: "Wechselpräpositionen (Dativ vs. Akkusativ)",
         grammarSummary: "Nine prepositions (in, an, auf, neben, hinter, über, unter, vor, zwischen) take DATIVE for a static position (Wo?) and ACCUSATIVE for movement/direction (Wohin?).",
         grammarTable: [
@@ -303,7 +330,7 @@
           { de: "die Nebenkosten", en: "utilities / additional costs", ex: "Sind die Nebenkosten inklusive?" }
         ],
         reading: {
-          type: "Goethe A2 Lesen Teil 4 — Wohnungsanzeigen",
+          type: "A2 reading practice — Wohnungsanzeigen",
           title: "Passende Wohnung finden",
           text: "Anzeige A: Helle 2-Zimmer-Wohnung im Zentrum, 55 m², 3. Stock ohne Aufzug, Balkon, 680 € kalt + 150 € Nebenkosten. Haustiere leider nicht erlaubt.\n\nAnzeige B: Ruhiges Zimmer in 3er-WG nahe der Universität, 18 m², möbliert, gemeinsame Küche, 420 € warm. Ideal für Studenten!\n\nAnzeige C: Familienfreundliches Reihenhaus am Stadtrand, 110 m², 4 Zimmer, großer Garten, Garage, 1.350 € kalt. Hunde willkommen!",
           questions: [
@@ -314,7 +341,7 @@
           ]
         },
         listening: {
-          type: "Goethe A2 Hören Teil 3 — Kurzes Gespräch",
+          type: "A2 listening practice — Kurzes Gespräch",
           title: "Besichtigung einer Wohnung",
           lines: [
             { speaker: "Maklerin", text: "Hier sehen Sie die Küche. Der Kühlschrank und der Herd bleiben in der Wohnung." },
@@ -331,7 +358,7 @@
           ]
         },
         writing: {
-          type: "Goethe A2 Schreiben Teil 2 — E-Mail an den Vermieter (30–40 Wörter)",
+          type: "A2 writing practice — E-Mail an den Vermieter (30–40 Wörter)",
           prompt: "In Ihrer Wohnung funktioniert die Heizung nicht. Schreiben Sie eine E-Mail an Ihren Vermieter, Herrn Becker:",
           points: [
             "Was ist das Problem?",
@@ -344,7 +371,7 @@
           model: "Sehr geehrter Herr Becker,\nseit gestern Abend funktioniert die Heizung in meinem Wohnzimmer leider nicht mehr. Es ist sehr kalt in der Wohnung. Könnte morgen Vormittag ab 10 Uhr ein Handwerker kommen?\nMit freundlichen Grüßen"
         },
         speaking: {
-          type: "Goethe A2 Sprechen Teil 3 — Gemeinsam planen (Umzug)",
+          type: "telc speaking Part 3 practice — Gemeinsam planen (Umzug)",
           task: "You and your partner want to help a friend move into a new flat this Saturday. Discuss and agree on the plan.",
           cards: ["Wann treffen wir uns?", "Wie transportieren wir die Möbel?", "Wer bringt Essen und Getränke mit?"],
           redemittel: [
@@ -359,7 +386,7 @@
       {
         id: 4,
         title: "Große & kleine Gefühle / Essen",
-        subtitle: "Netzwerk Lektion 4 • Gefühle, Komparativ & Essen",
+        subtitle: "A2 Topic • Gefühle, Komparativ & Essen",
         grammarTitle: "Adjektivdeklination (Nom/Akk) & Komparativ/Superlativ",
         grammarSummary: "Adjectives before nouns take endings (-e, -en, -er, -es) depending on case, gender, and article. Use -er + als for comparisons, and am …-sten for superlatives.",
         grammarTable: [
@@ -383,7 +410,7 @@
           { de: "zubereiten", en: "to prepare (food)", ex: "Wir bereiten das Abendessen frisch zu." }
         ],
         reading: {
-          type: "Goethe A2 Lesen Teil 2 — Informationstafel",
+          type: "A2 reading practice — Informationstafel",
           title: "Mittagsmenü in der Kantine",
           text: "Wochenplan Kantine „Sonnenschein“ (11:30 – 14:30 Uhr):\n• Montag: Gebratener Fisch mit Kartoffeln (6,50 €) | Vegetarisch: Gemüselasagne (5,80 €)\n• Dienstag: Hähnchen-Curry mit Reis (6,90 €) | Vegetarisch: Linsensuppe mit Brot (4,90 €)\n• Mittwoch: Spaghetti Bolognese (6,00 €) | Vegetarisch: Käsespätzle mit Salat (5,50 €)\nHinweis: Für Studenten gibt es 1,00 € Rabatt auf jedes Hauptgericht. Bitte Studentenausweis an der Kasse zeigen!",
           questions: [
@@ -394,7 +421,7 @@
           ]
         },
         listening: {
-          type: "Goethe A2 Hören Teil 3 — Im Restaurant",
+          type: "A2 listening practice — Im Restaurant",
           title: "Bestellung im Café",
           lines: [
             { speaker: "Kellner", text: "Guten Tag! Was darf es für Sie sein?" },
@@ -411,7 +438,7 @@
           ]
         },
         writing: {
-          type: "Goethe A2 Schreiben Teil 2 — E-Mail (30–40 Wörter)",
+          type: "A2 writing practice — E-Mail (30–40 Wörter)",
           prompt: "Sie möchten am Samstagabend im Restaurant „Zum Löwen“ einen Tisch reservieren. Schreiben Sie eine E-Mail an das Restaurant:",
           points: [
             "Für wie viele Personen und um wie viel Uhr?",
@@ -424,7 +451,7 @@
           model: "Sehr geehrte Damen und Herren,\nich möchte am Samstag um 19:30 Uhr einen Tisch für vier Personen reservieren. Wenn möglich, möchten wir gern auf der Terrasse sitzen, weil zwei Gäste vegetarisch essen. Bitte bestätigen Sie mir die Reservierung kurz.\nMit freundlichen Grüßen"
         },
         speaking: {
-          type: "Goethe A2 Sprechen Teil 2 — Essen & Kochen",
+          type: "telc speaking Part 2 practice — Essen & Kochen",
           task: "Speak about your eating habits using the 4 prompts below.",
           cards: ["Was essen Sie gern?", "Kochen Sie oft selbst?", "Gehen Sie gern ins Restaurant?", "Was ist Ihr Lieblingsgericht?"],
           redemittel: [
@@ -439,7 +466,7 @@
       {
         id: 5,
         title: "Leben in der Stadt & Einkaufen",
-        subtitle: "Netzwerk Lektion 5 • Stadt, Dativ & Einkaufen",
+        subtitle: "A2 Topic • Stadt, Dativ & Einkaufen",
         grammarTitle: "Dativ (Artikel, Pronomen & Dativverben)",
         grammarSummary: "The Dative case marks the indirect object (Wem?). Key dative verbs at A2: helfen, danken, gefallen, gehören, passen, stehen, schmecken.",
         grammarTable: [
@@ -463,7 +490,7 @@
           { de: "günstig", en: "affordable / good value", ex: "Die Winterjacke ist heute sehr günstig." }
         ],
         reading: {
-          type: "Goethe A2 Lesen Teil 2 — Kaufhaus-Wegweiser",
+          type: "A2 reading practice — Kaufhaus-Wegweiser",
           title: "Orientierung im Kaufhaus „Kaufwelt“",
           text: "EG (Erdgeschoss): Kosmetik, Parfüm, Schuhe, Kasse & Information\n1. OG: Damenmode, Taschen, Umkleidekabinen\n2. OG: Herrenmode, Sportkleidung, Änderungsschneiderei\n3. OG: Kinderkleidung, Spielwaren, Babybedarf\n4. OG: Haushaltswaren, Elektronik, Café „Panorama“ & Kunden-WC\nHinweis: Umtausch nur im EG an der Information mit Kassenbon innerhalb von 14 Tagen.",
           questions: [
@@ -474,7 +501,7 @@
           ]
         },
         listening: {
-          type: "Goethe A2 Hören Teil 1 — Durchsage im Kaufhaus",
+          type: "A2 listening practice — Durchsage im Kaufhaus",
           title: "Sonderangebot im Supermarkt",
           lines: [
             { speaker: "Durchsage", text: "Liebe Kundinnen und Kunden, herzlich willkommen bei Kaufwelt!" },
@@ -490,7 +517,7 @@
           ]
         },
         writing: {
-          type: "Goethe A2 Schreiben Teil 1 — Kurze Nachricht (20–30 Wörter)",
+          type: "A2 writing practice — Kurze Nachricht (20–30 Wörter)",
           prompt: "Sie haben online einen Pullover bestellt, aber die Größe passt nicht. Schreiben Sie an den Kundenservice:",
           points: [
             "Bestellnummer / Was haben Sie bestellt?",
@@ -503,7 +530,7 @@
           model: "Guten Tag, ich habe bei Ihnen einen blauen Pullover (Bestellnummer 4521) gekauft. Leider ist Größe M mir zu klein. Kann ich ihn bitte gegen Größe L umtauschen? Vielen Dank!"
         },
         speaking: {
-          type: "Goethe A2 Sprechen Teil 3 — Einkaufen planen",
+          type: "telc speaking Part 3 practice — Einkaufen planen",
           task: "Plan a shopping trip with your partner to buy a birthday gift for your teacher.",
           cards: ["Was schenken wir?", "Wie viel Geld geben wir aus?", "Wann gehen wir einkaufen?"],
           redemittel: [
@@ -518,7 +545,7 @@
       {
         id: 6,
         title: "Arbeitswelten",
-        subtitle: "Netzwerk Lektion 6 • Beruf, Präteritum & werden",
+        subtitle: "A2 Topic • Beruf, Präteritum & werden",
         grammarTitle: "Präteritum (sein, haben & Modalverben)",
         grammarSummary: "In spoken and written German at A2, we use Präteritum (simple past) for sein (war), haben (hatte), and all modal verbs (konnte, musste, wollte, sollte, durfte) instead of Perfekt.",
         grammarTable: [
@@ -542,7 +569,7 @@
           { de: "die Erfahrung", en: "experience", ex: "Haben Sie schon Berufserfahrung?" }
         ],
         reading: {
-          type: "Goethe A2 Lesen Teil 3 — Firmen-E-Mail",
+          type: "A2 reading practice — Firmen-E-Mail",
           title: "Neuer Arbeitsplan",
           text: "Liebe Kolleginnen und Kollegen,\n\nab nächste Woche beginnt unsere Sommerzeit. Das Büro ist dann schon ab 7:30 Uhr geöffnet. Wer möchte, kann früher anfangen und um 15:30 Uhr nach Hause gehen. Bitte tragen Sie Ihre gewünschten Arbeitszeiten bis Donnerstag in die Liste im Pausenraum ein. Am Freitag findet um 14:00 Uhr eine kurze Besprechung im Konferenzraum B statt. Frau Klein bringt für alle frisches Obst mit.\n\nViele Grüße\nThomas Berg (Teamleiter)",
           questions: [
@@ -553,7 +580,7 @@
           ]
         },
         listening: {
-          type: "Goethe A2 Hören Teil 4 — Interview",
+          type: "A2 listening practice — Interview",
           title: "Erfahrungen im Praktikum",
           lines: [
             { speaker: "Interviewerin", text: "Hallo Jonas, du hast letzten Monat ein Praktikum bei einer Zeitung gemacht. Wie war es?" },
@@ -571,7 +598,7 @@
           ]
         },
         writing: {
-          type: "Goethe A2 Schreiben Teil 2 — E-Mail an den Chef (30–40 Wörter)",
+          type: "A2 writing practice — E-Mail an den Chef (30–40 Wörter)",
           prompt: "Sie möchten nächste Woche drei Tage Urlaub nehmen. Schreiben Sie eine höfliche E-Mail an Ihre Chefin, Frau Sommer:",
           points: [
             "Wann genau möchten Sie Urlaub nehmen?",
@@ -584,7 +611,7 @@
           model: "Sehr geehrte Frau Sommer,\nich möchte nächste Woche von Mittwoch bis Freitag drei Tage Urlaub nehmen, weil meine Schwester heiratet. Mein Kollege Herr Weber ist einverstanden und übernimmt meine wichtigen Aufgaben. Vielen Dank!\nMit freundlichen Grüßen"
         },
         speaking: {
-          type: "Goethe A2 Sprechen Teil 2 — Beruf & Arbeit",
+          type: "telc speaking Part 2 practice — Beruf & Arbeit",
           task: "Talk about your current job, studies, or dream career using these 4 prompts.",
           cards: ["Was machen Sie beruflich?", "Wie sind Ihre Arbeitszeiten?", "Was gefällt Ihnen an der Arbeit?", "Was wollten Sie früher werden?"],
           redemittel: [
@@ -599,7 +626,7 @@
       {
         id: 7,
         title: "Ganz schön mobil",
-        subtitle: "Netzwerk Lektion 7 • Verkehr, ob & temporale Nebensätze",
+        subtitle: "A2 Topic • Verkehr, ob & temporale Nebensätze",
         grammarTitle: "Temporale Nebensätze (wenn, als, bevor, während, nachdem) & Indirekte Fragen",
         grammarSummary: "Use „als“ for a single past event, „wenn“ for present/future or repeated past events. Indirect questions use „ob“ (yes/no) or W-words (wo, wann) with the verb at the end.",
         grammarTable: [
@@ -623,7 +650,7 @@
           { de: "die Sehenswürdigkeit", en: "sight / attraction", ex: "Welche Sehenswürdigkeiten gibt es hier?" }
         ],
         reading: {
-          type: "Goethe A2 Lesen Teil 1 — Reiseblog",
+          type: "A2 reading practice — Reiseblog",
           title: "Mit dem Zug durch die Alpen",
           text: "Letzten Sommer habe ich eine Reise mit dem Zug durch Österreich gemacht. Als ich in Innsbruck ankam, schien die Sonne und man konnte die hohen Berge direkt vom Bahnhof aus sehen. Ich habe in einer kleinen Pension übernachtet, die nur zehn Minuten vom Zentrum entfernt war. Das Frühstück mit frischen Brötchen und Käse war fantastisch. Ein Tipp für alle Reisenden: Buchen Sie die Zugtickets schon zwei Wochen vorher online, dann sind sie oft halb so teuer!",
           questions: [
@@ -634,7 +661,7 @@
           ]
         },
         listening: {
-          type: "Goethe A2 Hören Teil 1 — Bahnhofsdurchsage",
+          type: "A2 listening practice — Bahnhofsdurchsage",
           title: "Ansage am Hauptbahnhof",
           lines: [
             { speaker: "Durchsage", text: "Achtung an Gleis sieben! Der Intercity nach Berlin hat heute wegen Bauarbeiten leider fünfundzwanzig Minuten Verspätung." },
@@ -649,7 +676,7 @@
           ]
         },
         writing: {
-          type: "Goethe A2 Schreiben Teil 2 — E-Mail an ein Hotel (30–40 Wörter)",
+          type: "A2 writing practice — E-Mail an ein Hotel (30–40 Wörter)",
           prompt: "Sie haben ein Zimmer im Hotel „Alpenblick“ gebucht, aber Ihr Zug hat Verspätung. Schreiben Sie eine E-Mail an das Hotel:",
           points: [
             "Warum schreiben Sie?",
@@ -662,7 +689,7 @@
           model: "Sehr geehrte Damen und Herren,\nich habe für heute Nacht ein Einzelzimmer auf den Namen Sharma gebucht. Leider hat mein Zug Verspätung und ich komme erst gegen 23:00 Uhr an. Können Sie mir bitte sagen, ob die Rezeption dann noch geöffnet ist?\nMit freundlichen Grüßen"
         },
         speaking: {
-          type: "Goethe A2 Sprechen Teil 3 — Ausflug planen",
+          type: "telc speaking Part 3 practice — Ausflug planen",
           task: "Plan a weekend day trip to another city with your partner.",
           cards: ["Wohin fahren wir?", "Wie fahren wir (Zug / Auto)?", "Was machen wir dort?"],
           redemittel: [
@@ -677,7 +704,7 @@
       {
         id: 8,
         title: "Gelernt ist gelernt! & Gesundheit",
-        subtitle: "Netzwerk Lektion 8 • sollte, Konjunktiv II & Was für ein(e)?",
+        subtitle: "A2 Topic • sollte, Konjunktiv II & Was für ein(e)?",
         grammarTitle: "Imperativ, „sollen“ & Konjunktiv II (höfliche Bitten)",
         grammarSummary: "Use „sollen“ or Imperative for advice (Nehmen Sie… / Sie sollen viel trinken). Use Konjunktiv II (könnte, würde, hätte, wäre) for polite requests and wishes.",
         grammarTable: [
@@ -701,7 +728,7 @@
           { de: "die Krankschreibung", en: "sick note", ex: "Ich brauche eine Krankschreibung für die Arbeit." }
         ],
         reading: {
-          type: "Goethe A2 Lesen Teil 3 — Praxisschild & Hinweis",
+          type: "A2 reading practice — Praxisschild & Hinweis",
           title: "Praxis Dr. med. Sarah Hoffmann",
           text: "Sprechzeiten:\nMontag – Freitag: 08:00 – 12:00 Uhr\nMontag, Dienstag, Donnerstag: 15:00 – 18:00 Uhr\nMittwoch- und Freitagnachmittag geschlossen.\n\nWichtiger Hinweis: Bitte bringen Sie zu jedem Besuch Ihre Gesundheitskarte mit. Für Rezepte rufen Sie bitte einen Tag vorher an. Bei Notfällen am Wochenende wählen Sie bitte den ärztlichen Bereitschaftsdienst unter 116 117.",
           questions: [
@@ -712,7 +739,7 @@
           ]
         },
         listening: {
-          type: "Goethe A2 Hören Teil 3 — Beim Arzt",
+          type: "A2 listening practice — Beim Arzt",
           title: "Gespräch in der Arztpraxis",
           lines: [
             { speaker: "Ärztin", text: "Guten Tag, Herr Weber. Was fehlt Ihnen denn?" },
@@ -729,7 +756,7 @@
           ]
         },
         writing: {
-          type: "Goethe A2 Schreiben Teil 1 — Nachricht an die Schule/Arbeit (20–30 Wörter)",
+          type: "A2 writing practice — Nachricht an die Schule/Arbeit (20–30 Wörter)",
           prompt: "Sie sind krank und können heute nicht zum Deutschkurs kommen. Schreiben Sie eine kurze Nachricht an Ihre Lehrerin, Frau Roth:",
           points: [
             "Warum fehlen Sie?",
@@ -742,7 +769,7 @@
           model: "Liebe Frau Roth, leider bin ich heute krank und habe eine starke Erkältung. Ich komme wahrscheinlich am Donnerstag wieder. Könnten Sie mir bitte die Hausaufgaben per E-Mail schicken? Viele Grüße!"
         },
         speaking: {
-          type: "Goethe A2 Sprechen Teil 1 — Gesundheit & Tipps",
+          type: "telc speaking Part 1 practice — Gesundheit & Tipps",
           task: "Practice asking and answering questions about staying healthy.",
           cards: ["Was tun Sie für Ihre Gesundheit?", "Wie oft treiben Sie Sport?", "Was essen Sie zum Frühstück?", "Wann waren Sie das letzte Mal krank?"],
           redemittel: [
@@ -757,7 +784,7 @@
       {
         id: 9,
         title: "Sportlich, sportlich & Medien",
-        subtitle: "Netzwerk Lektion 9 • Sport, Relativsätze & Passiv",
+        subtitle: "A2 Topic • Sport, Relativsätze & Passiv",
         grammarTitle: "Relativsätze (Nom/Akk) & Passiv Präsens (Einführung)",
         grammarSummary: "Relative clauses describe a noun using der/die/das (with the verb at the end). Passive voice focuses on the action rather than who does it: werden (conjugated) + Partizip II.",
         grammarTable: [
@@ -781,7 +808,7 @@
           { de: "bewölkt", en: "cloudy", ex: "Heute ist es kalt und bewölkt." }
         ],
         reading: {
-          type: "Goethe A2 Lesen Teil 1 — Kurzer Artikel",
+          type: "A2 reading practice — Kurzer Artikel",
           title: "Wie nutzen junge Menschen das Internet?",
           text: "Eine neue Studie zeigt: Fast 95 Prozent der jungen Erwachsenen nutzen täglich das Smartphone. Am häufigsten werden Nachrichten gelesen, Musik gehört und Videos geschaut. Immer mehr Menschen kaufen auch Kleidung oder Lebensmittel online, weil das Zeit spart. Viele Experten warnen jedoch: Man sollte am Abend vor dem Schlafen nicht zu lange auf den Bildschirm schauen, weil man dann schlechter schläft.",
           questions: [
@@ -792,7 +819,7 @@
           ]
         },
         listening: {
-          type: "Goethe A2 Hören Teil 1 — Wetterbericht im Radio",
+          type: "A2 listening practice — Wetterbericht im Radio",
           title: "Wetterbericht für das Wochenende",
           lines: [
             { speaker: "Sprecherin", text: "Hier ist der aktuelle Wetterbericht für Süddeutschland." },
@@ -807,7 +834,7 @@
           ]
         },
         writing: {
-          type: "Goethe A2 Schreiben Teil 2 — E-Mail an einen Freund (30–40 Wörter)",
+          type: "A2 writing practice — E-Mail an einen Freund (30–40 Wörter)",
           prompt: "Sie haben ein neues Smartphone oder einen neuen Laptop gekauft. Schreiben Sie an Ihre Freundin Lena:",
           points: [
             "Was haben Sie gekauft und warum?",
@@ -820,7 +847,7 @@
           model: "Liebe Lena,\nich habe mir gestern ein neues Smartphone gekauft, weil mein altes Handy kaputt war. Es ist sehr leicht und macht fantastische Fotos. Am liebsten benutze ich es zum Musikhören und für meine Deutsch-App. Bis bald!\nViele Grüße"
         },
         speaking: {
-          type: "Goethe A2 Sprechen Teil 2 — Medien & Alltag",
+          type: "telc speaking Part 2 practice — Medien & Alltag",
           task: "Speak about how you use technology and the internet in daily life.",
           cards: ["Wie oft benutzen Sie das Internet?", "Wofür nutzen Sie Ihr Handy?", "Lesen Sie lieber Bücher oder online?", "Welche Jahreszeit mögen Sie am liebsten?"],
           redemittel: [
@@ -835,7 +862,7 @@
       {
         id: 10,
         title: "Zusammen leben & Feste",
-        subtitle: "Netzwerk Lektion 10 • deshalb, trotzdem, obwohl & Feiern",
+        subtitle: "A2 Topic • deshalb, trotzdem, obwohl & Feiern",
         grammarTitle: "„deshalb“, „trotzdem“, „obwohl“ & Futur I (werden)",
         grammarSummary: "„deshalb“ (therefore) and „trotzdem“ (nevertheless) are main-clause connectors (verb stays in position 2). „obwohl“ (although) is a subordinating conjunction (verb goes to the end). Use werden + infinitive for future plans.",
         grammarTable: [
@@ -859,7 +886,7 @@
           { de: "die Zukunft", en: "future", ex: "Was sind deine Pläne für die Zukunft?" }
         ],
         reading: {
-          type: "Goethe A2 Lesen Teil 3 — Einladung",
+          type: "A2 reading practice — Einladung",
           title: "Einladung zum Sommerfest",
           text: "Liebe Freunde,\n\nam Samstag, den 18. Juli, feiere ich meinen Abschluss! Deshalb lade ich euch herzlich zu meinem Sommerfest im Garten ein. Wir beginnen um 16:00 Uhr mit Kaffee und Kuchen. Ab 19:00 Uhr grillen wir. Es gibt Fleisch, Würstchen und viele vegetarische Salate. Wenn es regnet, feiern wir einfach im großen Wohnzimmer. Bitte sagt mir bis zum 12. Juli Bescheid, ob ihr kommt und ob ihr jemanden mitbringt.\n\nIch freue mich auf euch!\nEure Sofia",
           questions: [
@@ -870,7 +897,7 @@
           ]
         },
         listening: {
-          type: "Goethe A2 Hören Teil 3 — Telefonat",
+          type: "A2 listening practice — Telefonat",
           title: "Planung der Geburtstagsfeier",
           lines: [
             { speaker: "Anna", text: "Hallo Lukas, kommst du am Freitag zu meinem Geburtstag?" },
@@ -887,7 +914,7 @@
           ]
         },
         writing: {
-          type: "Goethe A2 Schreiben Teil 2 — Antwort auf eine Einladung (30–40 Wörter)",
+          type: "A2 writing practice — Antwort auf eine Einladung (30–40 Wörter)",
           prompt: "Ihre Freundin Sofia hat Sie zu ihrem Sommerfest eingeladen. Schreiben Sie eine E-Mail zurück:",
           points: [
             "Bedanken Sie sich und sagen Sie zu.",
@@ -900,7 +927,7 @@
           model: "Liebe Sofia,\nvielen Dank für deine nette Einladung! Ich freue mich sehr und komme am 18. Juli natürlich gern. Wenn es für dich in Ordnung ist, bringe ich meinen Bruder mit. Wir machen einen frischen Obstsalat für alle. Bis bald!\nHerzliche Grüße"
         },
         speaking: {
-          type: "Goethe A2 Sprechen Teil 3 — Abschlussfeier organisieren",
+          type: "telc speaking Part 3 practice — Abschlussfeier organisieren",
           task: "You passed the German A2 exam! Plan a small class celebration with your speaking partner.",
           cards: ["Wo feiern wir?", "Wann treffen wir uns?", "Was essen und trinken wir?"],
           redemittel: [
@@ -915,7 +942,7 @@
       {
         id: 11,
         title: "Wie die Zeit vergeht (Konsum & Alltag)",
-        subtitle: "Netzwerk Lektion 11 • Zeit, Gefallen & Kaufhaus",
+        subtitle: "A2 Topic • Zeit, Gefallen & Kaufhaus",
         grammarTitle: "Verben mit Dativ & Akkusativ, „dieser/welcher“ & Zeitangaben",
         grammarSummary: "Many German verbs take both a Dative person and an Accusative thing (schenken, geben, empfehlen). Use „welcher/dieser“ to specify items when shopping.",
         grammarTable: [
@@ -939,7 +966,7 @@
           { de: "unbedingt", en: "definitely / absolutely", ex: "Das musst du unbedingt probieren!" }
         ],
         reading: {
-          type: "Goethe A2 Lesen Teil 1 — Magazinartikel",
+          type: "A2 reading practice — Magazinartikel",
           title: "Haben wir heute weniger Zeit?",
           text: "Viele Menschen sagen heute: „Ich habe keine Zeit!“ Dabei arbeiten wir durchschnittlich weniger Stunden als vor fünfzig Jahren. Warum fühlen wir uns trotzdem gestresst? Experten erklären, dass wir in der Freizeit zu viele Dinge gleichzeitig planen und ständig auf das Smartphone schauen. Wer am Tag 30 Minuten ohne Handy spazieren geht, fühlt sich sofort ruhiger.",
           questions: [
@@ -950,7 +977,7 @@
           ]
         },
         listening: {
-          type: "Goethe A2 Hören Teil 3 — Gespräch über Zeit",
+          type: "A2 listening practice — Gespräch über Zeit",
           title: "Stress im Alltag",
           lines: [
             { speaker: "Mia", text: "Hallo Jan, wir haben uns lange nicht gesehen! Wie geht es dir?" },
@@ -966,7 +993,7 @@
           ]
         },
         writing: {
-          type: "Goethe A2 Schreiben Teil 2 — E-Mail (30–40 Wörter)",
+          type: "A2 writing practice — E-Mail (30–40 Wörter)",
           prompt: "Ihr Freund hat Ihnen ein Buch empfohlen. Schreiben Sie ihm eine E-Mail:",
           points: [
             "Wie fanden Sie das Buch?",
@@ -979,7 +1006,7 @@
           model: "Lieber Paul,\nvielen Dank für den tollen Buchtipp! Die Geschichte war super spannend und hat mir sehr gut gefallen. Am Samstag habe ich Zeit und kann dir das Buch zurückgeben. Wollen wir um 15 Uhr Kaffee trinken?\nViele Grüße"
         },
         speaking: {
-          type: "Goethe A2 Sprechen Teil 2 — Zeit & Alltag",
+          type: "telc speaking Part 2 practice — Zeit & Alltag",
           task: "Talk about how you manage your time during the week.",
           cards: ["Wann haben Sie am meisten Stress?", "Wie entspannen Sie sich?", "Was machen Sie am liebsten am Sonntag?", "Sind Sie immer pünktlich?"],
           redemittel: [
@@ -994,7 +1021,7 @@
       {
         id: 12,
         title: "Ab in den Urlaub! (Reise & Abschluss)",
-        subtitle: "Netzwerk Lektion 12 • Urlaubsarten, man & Finale Prüfung",
+        subtitle: "A2 Topic • Urlaubsarten, man & Finale Prüfung",
         grammarTitle: "Pronomen „man“, Fragewörter (Wer/Wen/Wem) & A2 Gesamt-Check",
         grammarSummary: "Use „man“ for general statements (In Deutschland isst man viel Brot). Master question words by case: Wer (Nom), Wen (Akk), Wem (Dat), Wessen (Gen).",
         grammarTable: [
@@ -1018,7 +1045,7 @@
           { de: "das Reiseziel", en: "travel destination", ex: "Was ist dein liebstes Reiseziel?" }
         ],
         reading: {
-          type: "Goethe A2 Lesen Teil 4 — Urlaubsangebote",
+          type: "A2 reading practice — Urlaubsangebote",
           title: "Den richtigen Urlaub finden",
           text: "Angebot 1: Aktivurlaub in den Bergen — 5 Tage Wandern in Tirol inkl. Bergführer und Halbpension, 490 €.\nAngebot 2: Städtereise Wien — 3 Nächte im 4-Sterne-Hotel nahe Zentrum, inkl. Stadtrundfahrt, 320 €.\nAngebot 3: Familien-Camping an der Ostsee — direkt am Strand, Spielplatz, Fahrradverleih, ab 210 €/Woche.",
           questions: [
@@ -1029,7 +1056,7 @@
           ]
         },
         listening: {
-          type: "Goethe A2 Hören Teil 4 — Urlaubsrückblick",
+          type: "A2 listening practice — Urlaubsrückblick",
           title: "Wie war dein Urlaub?",
           lines: [
             { speaker: "Sara", text: "Hallo Lukas! Willkommen zurück! Wie war dein Urlaub in Italien?" },
@@ -1045,7 +1072,7 @@
           ]
         },
         writing: {
-          type: "Goethe A2 Schreiben Teil 2 — E-Mail aus dem Urlaub (30–40 Wörter)",
+          type: "A2 writing practice — E-Mail aus dem Urlaub (30–40 Wörter)",
           prompt: "Sie sind gerade im Urlaub und schreiben Ihrer Freundin eine E-Mail:",
           points: [
             "Wo sind Sie und wie ist das Hotel?",
@@ -1058,7 +1085,7 @@
           model: "Liebe Mia,\nich schicke dir herzliche Grüße aus Österreich! Unser Hotel ist sehr gemütlich und liegt direkt in den Bergen. Gestern haben wir eine lange Wanderung gemacht. Am Sonntag komme ich wieder nach Hause.\nBis bald!"
         },
         speaking: {
-          type: "Goethe A2 Sprechen Teil 3 — Urlaub gemeinsam planen",
+          type: "telc speaking Part 3 practice — Urlaub gemeinsam planen",
           task: "Plan a 4-day holiday together with your speaking partner.",
           cards: ["Wohin fahren wir?", "Wo übernachten wir?", "Was nehmen wir mit?"],
           redemittel: [
@@ -1526,7 +1553,7 @@
         ],
         speakingDeep: {
           teil2Topic: "Monolog: Meine Pläne nach der A2-Prüfung",
-          teil2Model: "Wenn ich nächste Woche die Goethe-A2-Prüfung bestehe, möchte ich zuerst mit meinen Freunden schön essen gehen und feiern. Danach mache ich eine kurze Pause, bevor ich im nächsten Monat direkt mit dem B1-Kurs beginne. Mein großes Ziel ist es, bis Ende des Jahres fließend Deutsch zu sprechen, weil ich beruflich in Deutschland weiterkommen möchte.",
+          teil2Model: "Wenn ich nächste Woche die telc-A2-Prüfung bestehe, möchte ich zuerst mit meinen Freunden schön essen gehen und feiern. Danach mache ich eine kurze Pause, bevor ich im nächsten Monat direkt mit dem B1-Kurs beginne. Mein großes Ziel ist es, bis Ende des Jahres fließend Deutsch zu sprechen, weil ich beruflich in Deutschland weiterkommen möchte.",
           teil3Dialogue: [
             { speaker: "Partner A", text: "Die Prüfung ist bald! Wie sollen wir nächste Woche zusammen lernen?" },
             { speaker: "Partner B", text: "Wir können uns jeden Nachmittag für zwei Stunden in der Bibliothek treffen." },
@@ -1573,6 +1600,27 @@
       }
     };
 
+
+    const TELC_SPEAKING_ROUNDS = [
+      {topic:"Family and friends", chat:["A: Mit wem verbringst du gern deine Freizeit?","B: Meistens mit meiner Schwester. Wir kochen oder gehen spazieren.","A: Was macht ihr am Wochenende?","B: Oft besuchen wir unsere Eltern. Und du?"], plan:"Plan a study afternoon", planLines:["A: Wann können wir zusammen Deutsch lernen?","B: Am Samstag um zehn?","A: Da arbeite ich. Wie wäre es am Nachmittag in der Bibliothek?","B: Gute Idee. Ich bringe die Übungsbücher mit."], cues:["agree a day and time","choose a place","decide what to practise","bring materials"]},
+      {topic:"Free time and sport", chat:["A: Was machst du gern nach der Arbeit?","B: Ich gehe zweimal pro Woche schwimmen.","A: Wo ist das Schwimmbad?","B: Neben dem Park. Möchtest du einmal mitkommen?"], plan:"Plan a weekend activity", planLines:["A: Was wollen wir am Samstag machen?","B: Wir könnten eine Fahrradtour machen.","A: Gern. Wo treffen wir uns?","B: Um neun am Bahnhof. Ich bringe Wasser mit."], cues:["choose an activity","set a meeting time","choose a meeting point","decide what to bring"]},
+      {topic:"Home and neighbourhood", chat:["A: Wie gefällt dir deine Wohnung?","B: Sie ist klein, aber sehr hell.","A: Gibt es einen Balkon?","B: Ja, und der Park ist gleich gegenüber."], plan:"Arrange help with a move", planLines:["A: Kannst du mir am Sonntag beim Umzug helfen?","B: Ja, gern. Um wie viel Uhr?","A: Um neun. Wir treffen uns vor dem Haus.","B: Alles klar. Ich bringe meinen großen Wagen mit."], cues:["agree a day and time","decide where to meet","arrange transport","ask who else can help"]},
+      {topic:"Food and cooking", chat:["A: Was isst du gern zum Frühstück?","B: Meistens Brot mit Käse und Obst.","A: Kochst du oft zu Hause?","B: Ja, besonders am Wochenende. Ich probiere gern neue Rezepte."], plan:"Plan dinner together", planLines:["A: Wollen wir am Freitag zusammen kochen?","B: Gern. Was machen wir?","A: Vielleicht Gemüse-Curry. Kannst du Getränke kaufen?","B: Ja. Ich komme um halb sieben."], cues:["choose a meal","divide shopping","agree on a time","ask about food preferences"]},
+      {topic:"Shopping and the city", chat:["A: Wo kaufst du normalerweise Kleidung?","B: Im Einkaufszentrum. Dort gibt es viele Geschäfte.","A: Fährst du mit dem Bus dorthin?","B: Ja, die Linie 4 fährt direkt zum Zentrum."], plan:"Choose a birthday present", planLines:["A: Was schenken wir Lea zum Geburtstag?","B: Vielleicht ein Buch oder eine Pflanze.","A: Sie liest gern. Wir können zusammen in die Buchhandlung gehen.","B: Gute Idee. Treffen wir uns um vier vor dem Bahnhof."], cues:["choose a gift","set a budget","choose a shop","agree on when to meet"]},
+      {topic:"Work and daily routine", chat:["A: Wann beginnt dein Arbeitstag?","B: Um acht Uhr. Ich fahre mit dem Bus ins Büro.","A: Was machst du in der Mittagspause?","B: Ich esse mit meinen Kollegen in der Kantine."], plan:"Plan a colleague's farewell", planLines:["A: Unsere Kollegin hat nächste Woche ihren letzten Tag.","B: Wir sollten eine kleine Feier machen.","A: Wie wäre es am Donnerstag nach der Arbeit?","B: Ja. Ich reserviere einen Tisch und du kaufst eine Karte."], cues:["choose a day and place","decide on food","divide tasks","agree on a present"]},
+      {topic:"Travel and transport", chat:["A: Wie kommst du normalerweise zur Arbeit?","B: Mit der Straßenbahn. Die Fahrt dauert zwanzig Minuten.","A: Fährst du gern mit dem Zug?","B: Ja, besonders wenn ich meine Familie besuche."], plan:"Plan a day trip by train", planLines:["A: Wohin fahren wir am Sonntag?","B: Wie wäre es mit Heidelberg?","A: Gern. Der Zug fährt um neun Uhr.","B: Dann treffen wir uns um Viertel vor neun am Gleis."], cues:["choose a destination","check departure time","agree where to meet","decide what to take"]},
+      {topic:"Health and appointments", chat:["A: Was machst du, wenn du krank bist?","B: Ich bleibe zu Hause und trinke viel Tee.","A: Gehst du regelmäßig zum Arzt?","B: Nur wenn ich Beschwerden habe. Und du?"], plan:"Plan a relaxing afternoon", planLines:["A: Wollen wir am Sonntag etwas Entspannendes machen?","B: Ja, vielleicht im Park spazieren gehen.","A: Gute Idee. Am Sonntag soll das Wetter schön sein.","B: Treffen wir uns um drei am Eingang?"], cues:["choose an activity","choose a day and time","pick a meeting place","say what to bring"]},
+      {topic:"Media and hobbies", chat:["A: Welche Musik hörst du gern?","B: Ich höre gern Popmusik, besonders im Bus.","A: Siehst du auch gern Filme?","B: Ja. Am liebsten Komödien mit Freunden."], plan:"Arrange a cinema visit", planLines:["A: Hast du am Freitag Lust auf Kino?","B: Ja. Was läuft denn?","A: Eine Komödie um 19 Uhr.","B: Super. Kaufen wir Karten online und treffen uns um halb sieben."], cues:["choose a film","set the time","decide where to meet","plan tickets or snacks"]},
+      {topic:"Celebrations and invitations", chat:["A: Wie feierst du normalerweise deinen Geburtstag?","B: Ich lade meine Freunde zum Essen ein.","A: Was bringst du zu einer Party mit?","B: Meistens einen Kuchen oder etwas zu trinken."], plan:"Organize a birthday party", planLines:["A: Wir machen eine Party für Samira. Wann passt es?","B: Am Samstagabend. Wir brauchen Essen und Getränke.","A: Ich mache einen Salat. Kannst du Getränke kaufen?","B: Klar. Ich rufe noch zwei Freunde an."], cues:["choose day and place","plan food and drinks","divide jobs","invite guests"]},
+      {topic:"Time and appointments", chat:["A: Wie planst du deine Woche?","B: Ich schreibe alle Termine in meinen Kalender.","A: Was machst du am Abend?","B: Wenn ich Zeit habe, lese ich oder treffe Freunde."], plan:"Arrange a meeting", planLines:["A: Hast du diese Woche Zeit für einen Kaffee?","B: Am Mittwoch kann ich nach der Arbeit.","A: Um wie viel Uhr bist du frei?","B: Gegen halb sechs. Treffen wir uns im Café am Markt?"], cues:["find a free day","set a time","choose a café","confirm the plan"]},
+      {topic:"Holidays and travel", chat:["A: Wo warst du im letzten Urlaub?","B: Ich war eine Woche in Italien.","A: Was hat dir dort gefallen?","B: Das Meer und das gute Essen. Ich möchte wieder hinfahren."], plan:"Plan a short holiday", planLines:["A: Wohin fahren wir im Sommer?","B: Ich möchte gern ans Meer.","A: Wie fahren wir dorthin?","B: Mit dem Zug. Wir können zwei Nächte bleiben."], cues:["choose a destination","choose transport","agree on dates","decide what to pack"]}
+    ];
+
+    const A2_VOCAB_EXTRA = [{"category": "People", "de": "die Person", "en": "person"}, {"category": "People", "de": "der Mensch", "en": "human"}, {"category": "People", "de": "der Erwachsene", "en": "adult"}, {"category": "People", "de": "der Nachbar", "en": "neighbour"}, {"category": "People", "de": "die Nachbarin", "en": "neighbour"}, {"category": "People", "de": "der Gast", "en": "guest"}, {"category": "People", "de": "der Besuch", "en": "visit"}, {"category": "People", "de": "die Beziehung", "en": "relationship"}, {"category": "People", "de": "die Hochzeit", "en": "wedding"}, {"category": "People", "de": "die Feier", "en": "celebration"}, {"category": "People", "de": "das Fest", "en": "festival"}, {"category": "People", "de": "der Geburtstag", "en": "birthday"}, {"category": "People", "de": "das Geschenk", "en": "gift"}, {"category": "People", "de": "die Freundschaft", "en": "friendship"}, {"category": "People", "de": "der Streit", "en": "argument"}, {"category": "People", "de": "die Liebe", "en": "love"}, {"category": "People", "de": "zusammen", "en": "together"}, {"category": "People", "de": "allein", "en": "alone"}, {"category": "People", "de": "verheiratet", "en": "married"}, {"category": "People", "de": "geschieden", "en": "divorced"}, {"category": "People", "de": "getrennt", "en": "separated"}, {"category": "People", "de": "ledig", "en": "single"}, {"category": "People", "de": "ehrlich", "en": "honest"}, {"category": "People", "de": "höflich", "en": "polite"}, {"category": "People", "de": "lustig", "en": "funny"}, {"category": "People", "de": "glücklich", "en": "happy"}, {"category": "People", "de": "zufrieden", "en": "satisfied"}, {"category": "People", "de": "traurig", "en": "sad"}, {"category": "People", "de": "enttäuscht", "en": "disappointed"}, {"category": "People", "de": "sich treffen", "en": "to meet"}, {"category": "People", "de": "sich verstehen", "en": "to get along"}, {"category": "People", "de": "sich streiten", "en": "to argue"}, {"category": "People", "de": "einladen", "en": "to invite"}, {"category": "People", "de": "gratulieren", "en": "to congratulate"}, {"category": "People", "de": "sich entschuldigen", "en": "to apologise"}, {"category": "People", "de": "sich bedanken", "en": "to thank"}, {"category": "People", "de": "helfen", "en": "to help"}, {"category": "People", "de": "besuchen", "en": "to visit"}, {"category": "People", "de": "erzählen", "en": "to tell"}, {"category": "People", "de": "kennenlernen", "en": "to get to know"}, {"category": "People", "de": "sich kümmern um", "en": "to take care of"}, {"category": "People", "de": "heiraten", "en": "to marry"}, {"category": "People", "de": "die Telefonnummer", "en": "telephone number"}, {"category": "People", "de": "der Kontakt", "en": "contact"}, {"category": "People", "de": "die Nachricht", "en": "message"}, {"category": "People", "de": "der Bekannte", "en": "acquaintance"}, {"category": "People", "de": "die Bekannte", "en": "acquaintance"}, {"category": "People", "de": "das Paar", "en": "couple"}, {"category": "People", "de": "die Gruppe", "en": "group"}, {"category": "People", "de": "die Einladung", "en": "invitation"}, {"category": "People", "de": "der Verwandte", "en": "relative"}, {"category": "People", "de": "die Verwandte", "en": "relative"}, {"category": "People", "de": "das Vertrauen", "en": "trust"}, {"category": "People", "de": "die Überraschung", "en": "surprise"}, {"category": "People", "de": "die Nachbarschaft", "en": "neighbourhood"}, {"category": "People", "de": "lieb", "en": "dear"}, {"category": "People", "de": "hilfsbereit", "en": "helpful"}, {"category": "People", "de": "zuverlässig", "en": "reliable"}, {"category": "People", "de": "vermissen", "en": "to miss someone"}, {"category": "People", "de": "teilen", "en": "to share"}, {"category": "People", "de": "streiten", "en": "to argue"}, {"category": "People", "de": "zusammenleben", "en": "to live together"}, {"category": "Home", "de": "das Wohnzimmer", "en": "living room"}, {"category": "Home", "de": "das Schlafzimmer", "en": "bedroom"}, {"category": "Home", "de": "das Kinderzimmer", "en": "children's room"}, {"category": "Home", "de": "der Flur", "en": "hallway"}, {"category": "Home", "de": "der Keller", "en": "basement"}, {"category": "Home", "de": "der Dachboden", "en": "attic"}, {"category": "Home", "de": "die Terrasse", "en": "terrace"}, {"category": "Home", "de": "die Treppe", "en": "stairs"}, {"category": "Home", "de": "der Aufzug", "en": "lift"}, {"category": "Home", "de": "die Klingel", "en": "doorbell"}, {"category": "Home", "de": "die Heizung", "en": "heating"}, {"category": "Home", "de": "der Strom", "en": "electricity"}, {"category": "Home", "de": "die Nebenkosten", "en": "utilities"}, {"category": "Home", "de": "der Vermieter", "en": "landlord"}, {"category": "Home", "de": "die Vermieterin", "en": "landlady"}, {"category": "Home", "de": "der Mieter", "en": "tenant"}, {"category": "Home", "de": "die Hausordnung", "en": "house rules"}, {"category": "Home", "de": "die Möbel", "en": "furniture"}, {"category": "Home", "de": "das Sofa", "en": "sofa"}, {"category": "Home", "de": "der Schrank", "en": "wardrobe"}, {"category": "Home", "de": "das Regal", "en": "shelf"}, {"category": "Home", "de": "der Vorhang", "en": "curtain"}, {"category": "Home", "de": "der Kühlschrank", "en": "fridge"}, {"category": "Home", "de": "der Herd", "en": "stove"}, {"category": "Home", "de": "die Waschmaschine", "en": "washing machine"}, {"category": "Home", "de": "der Geschirrspüler", "en": "dishwasher"}, {"category": "Home", "de": "der Staubsauger", "en": "vacuum cleaner"}, {"category": "Home", "de": "bequem", "en": "comfortable"}, {"category": "Home", "de": "hell", "en": "bright"}, {"category": "Home", "de": "dunkel", "en": "dark"}, {"category": "Home", "de": "kaputt", "en": "broken"}, {"category": "Home", "de": "aufräumen", "en": "to tidy"}, {"category": "Home", "de": "putzen", "en": "to clean"}, {"category": "Home", "de": "reparieren", "en": "to repair"}, {"category": "Home", "de": "mieten", "en": "to rent"}, {"category": "Home", "de": "umziehen", "en": "to move house"}, {"category": "Home", "de": "die Lage", "en": "location"}, {"category": "Home", "de": "die Etage", "en": "floor"}, {"category": "Home", "de": "die Anzeige", "en": "advertisement"}, {"category": "Home", "de": "die Besichtigung", "en": "viewing"}, {"category": "Home", "de": "der Quadratmeter", "en": "square metre"}, {"category": "Home", "de": "die Kaution", "en": "deposit"}, {"category": "Home", "de": "die Warmmiete", "en": "rent including utilities"}, {"category": "Home", "de": "der Schlüssel", "en": "key"}, {"category": "Home", "de": "das Schloss", "en": "lock"}, {"category": "Home", "de": "die Wand", "en": "wall"}, {"category": "Home", "de": "der Boden", "en": "floor"}, {"category": "Home", "de": "die Decke", "en": "ceiling"}, {"category": "Home", "de": "der Balkon", "en": "balcony"}, {"category": "Home", "de": "der Garten", "en": "garden"}, {"category": "Home", "de": "das Fenster", "en": "window"}, {"category": "Home", "de": "das Dach", "en": "roof"}, {"category": "Home", "de": "die Steckdose", "en": "socket"}, {"category": "Home", "de": "der Wasserhahn", "en": "tap"}, {"category": "Home", "de": "der Müll", "en": "garbage"}, {"category": "Home", "de": "der Abfall", "en": "waste"}, {"category": "Home", "de": "der Umzug", "en": "move"}, {"category": "Home", "de": "einziehen", "en": "to move in"}, {"category": "Home", "de": "ausziehen", "en": "to move out"}, {"category": "Home", "de": "liegen", "en": "to lie"}, {"category": "Home", "de": "stehen", "en": "to stand"}, {"category": "Home", "de": "hängen", "en": "to hang"}, {"category": "Home", "de": "breit", "en": "wide"}, {"category": "Home", "de": "eng", "en": "narrow"}, {"category": "Home", "de": "sauber", "en": "clean"}, {"category": "Home", "de": "schmutzig", "en": "dirty"}, {"category": "Home", "de": "die Miete", "en": "rent"}, {"category": "Home", "de": "der Vertrag", "en": "contract"}, {"category": "Home", "de": "die Nachbarn", "en": "neighbours"}, {"category": "Home", "de": "der Hausmeister", "en": "caretaker"}, {"category": "Home", "de": "die Hausmeisterin", "en": "caretaker"}, {"category": "Food & shopping", "de": "die Mahlzeit", "en": "meal"}, {"category": "Food & shopping", "de": "das Gericht", "en": "dish"}, {"category": "Food & shopping", "de": "die Speisekarte", "en": "menu"}, {"category": "Food & shopping", "de": "die Rechnung", "en": "bill"}, {"category": "Food & shopping", "de": "das Trinkgeld", "en": "tip"}, {"category": "Food & shopping", "de": "die Bestellung", "en": "order"}, {"category": "Food & shopping", "de": "die Vorspeise", "en": "starter"}, {"category": "Food & shopping", "de": "die Hauptspeise", "en": "main course"}, {"category": "Food & shopping", "de": "der Nachtisch", "en": "dessert"}, {"category": "Food & shopping", "de": "die Beilage", "en": "side dish"}, {"category": "Food & shopping", "de": "das Getränk", "en": "drink"}, {"category": "Food & shopping", "de": "das Brötchen", "en": "roll"}, {"category": "Food & shopping", "de": "die Butter", "en": "butter"}, {"category": "Food & shopping", "de": "der Käse", "en": "cheese"}, {"category": "Food & shopping", "de": "das Ei", "en": "egg"}, {"category": "Food & shopping", "de": "das Hähnchen", "en": "chicken"}, {"category": "Food & shopping", "de": "die Wurst", "en": "sausage"}, {"category": "Food & shopping", "de": "die Birne", "en": "pear"}, {"category": "Food & shopping", "de": "die Kartoffel", "en": "potato"}, {"category": "Food & shopping", "de": "die Zwiebel", "en": "onion"}, {"category": "Food & shopping", "de": "der Reis", "en": "rice"}, {"category": "Food & shopping", "de": "die Nudeln", "en": "pasta"}, {"category": "Food & shopping", "de": "der Zucker", "en": "sugar"}, {"category": "Food & shopping", "de": "das Salz", "en": "salt"}, {"category": "Food & shopping", "de": "das Öl", "en": "oil"}, {"category": "Food & shopping", "de": "frisch", "en": "fresh"}, {"category": "Food & shopping", "de": "süß", "en": "sweet"}, {"category": "Food & shopping", "de": "salzig", "en": "salty"}, {"category": "Food & shopping", "de": "sauer", "en": "sour"}, {"category": "Food & shopping", "de": "scharf", "en": "spicy"}, {"category": "Food & shopping", "de": "lecker", "en": "delicious"}, {"category": "Food & shopping", "de": "hungrig", "en": "hungry"}, {"category": "Food & shopping", "de": "durstig", "en": "thirsty"}, {"category": "Food & shopping", "de": "vegetarisch", "en": "vegetarian"}, {"category": "Food & shopping", "de": "bestellen", "en": "to order"}, {"category": "Food & shopping", "de": "bezahlen", "en": "to pay"}, {"category": "Food & shopping", "de": "kosten", "en": "to cost"}, {"category": "Food & shopping", "de": "probieren", "en": "to try"}, {"category": "Food & shopping", "de": "schmecken", "en": "to taste"}, {"category": "Food & shopping", "de": "einkaufen", "en": "to shop"}, {"category": "Food & shopping", "de": "die Metzgerei", "en": "butcher's"}, {"category": "Food & shopping", "de": "die Kasse", "en": "checkout"}, {"category": "Food & shopping", "de": "der Einkaufswagen", "en": "shopping cart"}, {"category": "Food & shopping", "de": "der Korb", "en": "basket"}, {"category": "Food & shopping", "de": "die Tüte", "en": "bag"}, {"category": "Food & shopping", "de": "das Angebot", "en": "special offer"}, {"category": "Food & shopping", "de": "der Rabatt", "en": "discount"}, {"category": "Food & shopping", "de": "die Größe", "en": "size"}, {"category": "Food & shopping", "de": "die Umkleidekabine", "en": "changing room"}, {"category": "Food & shopping", "de": "umtauschen", "en": "to exchange"}, {"category": "Food & shopping", "de": "zurückgeben", "en": "to return"}, {"category": "Food & shopping", "de": "auswählen", "en": "to choose"}, {"category": "Food & shopping", "de": "vergleichen", "en": "to compare"}, {"category": "Food & shopping", "de": "die Quittung", "en": "receipt"}, {"category": "Food & shopping", "de": "bar", "en": "cash"}, {"category": "Food & shopping", "de": "das Bargeld", "en": "cash"}, {"category": "Food & shopping", "de": "die Kreditkarte", "en": "credit card"}, {"category": "Food & shopping", "de": "die Münze", "en": "coin"}, {"category": "Food & shopping", "de": "der Geldschein", "en": "banknote"}, {"category": "Food & shopping", "de": "die Packung", "en": "packet"}, {"category": "Food & shopping", "de": "die Flasche", "en": "bottle"}, {"category": "Food & shopping", "de": "das Stück", "en": "piece"}, {"category": "Food & shopping", "de": "das Pfund", "en": "pound"}, {"category": "Food & shopping", "de": "die Menge", "en": "amount"}, {"category": "Food & shopping", "de": "das Pfand", "en": "deposit"}, {"category": "Food & shopping", "de": "die Zutaten", "en": "ingredients"}, {"category": "Food & shopping", "de": "das Rezept", "en": "recipe"}, {"category": "Food & shopping", "de": "die Pfanne", "en": "pan"}, {"category": "Food & shopping", "de": "der Topf", "en": "pot"}, {"category": "Food & shopping", "de": "schälen", "en": "to peel"}, {"category": "Food & shopping", "de": "schneiden", "en": "to cut"}, {"category": "Food & shopping", "de": "kochen", "en": "to cook"}, {"category": "Food & shopping", "de": "backen", "en": "to bake"}, {"category": "Food & shopping", "de": "braten", "en": "to fry/roast"}, {"category": "Food & shopping", "de": "die Portion", "en": "portion"}, {"category": "Food & shopping", "de": "die Auswahl", "en": "choice"}, {"category": "Food & shopping", "de": "die Umtauschmöglichkeit", "en": "exchange option"}, {"category": "Food & shopping", "de": "die Kasse", "en": "checkout"}, {"category": "City & services", "de": "die Innenstadt", "en": "city centre"}, {"category": "City & services", "de": "der Vorort", "en": "suburb"}, {"category": "City & services", "de": "die Kreuzung", "en": "crossroads"}, {"category": "City & services", "de": "die Ampel", "en": "traffic light"}, {"category": "City & services", "de": "die Ecke", "en": "corner"}, {"category": "City & services", "de": "das Rathaus", "en": "town hall"}, {"category": "City & services", "de": "die Post", "en": "post office"}, {"category": "City & services", "de": "die Polizei", "en": "police"}, {"category": "City & services", "de": "die Feuerwehr", "en": "fire brigade"}, {"category": "City & services", "de": "die Arztpraxis", "en": "doctor's office"}, {"category": "City & services", "de": "die Sprachschule", "en": "language school"}, {"category": "City & services", "de": "die Bibliothek", "en": "library"}, {"category": "City & services", "de": "das Schwimmbad", "en": "swimming pool"}, {"category": "City & services", "de": "das Theater", "en": "theatre"}, {"category": "City & services", "de": "die Kirche", "en": "church"}, {"category": "City & services", "de": "die Rezeption", "en": "reception"}, {"category": "City & services", "de": "der Eingang", "en": "entrance"}, {"category": "City & services", "de": "der Ausgang", "en": "exit"}, {"category": "City & services", "de": "geradeaus", "en": "straight ahead"}, {"category": "City & services", "de": "gegenüber", "en": "opposite"}, {"category": "City & services", "de": "die Richtung", "en": "direction"}, {"category": "City & services", "de": "der Stadtplan", "en": "city map"}, {"category": "City & services", "de": "die Auskunft", "en": "information"}, {"category": "City & services", "de": "die Öffnungszeit", "en": "opening hours"}, {"category": "City & services", "de": "der Termin", "en": "appointment"}, {"category": "City & services", "de": "das Formular", "en": "form"}, {"category": "City & services", "de": "der Antrag", "en": "application"}, {"category": "City & services", "de": "der Ausweis", "en": "ID card"}, {"category": "City & services", "de": "die Anmeldung", "en": "registration"}, {"category": "City & services", "de": "die Unterschrift", "en": "signature"}, {"category": "City & services", "de": "die Versicherung", "en": "insurance"}, {"category": "City & services", "de": "das Amt", "en": "government office"}, {"category": "City & services", "de": "die Behörde", "en": "authority"}, {"category": "City & services", "de": "die Warteschlange", "en": "queue"}, {"category": "City & services", "de": "der Briefkasten", "en": "mailbox"}, {"category": "City & services", "de": "die E-Mail", "en": "email"}, {"category": "City & services", "de": "das Handy", "en": "mobile phone"}, {"category": "City & services", "de": "der Anruf", "en": "phone call"}, {"category": "City & services", "de": "die Mailbox", "en": "voicemail"}, {"category": "City & services", "de": "die Webseite", "en": "website"}, {"category": "City & services", "de": "das Passwort", "en": "password"}, {"category": "City & services", "de": "die Datei", "en": "file"}, {"category": "City & services", "de": "der Absender", "en": "sender"}, {"category": "City & services", "de": "der Empfänger", "en": "recipient"}, {"category": "City & services", "de": "ausfüllen", "en": "to fill in"}, {"category": "City & services", "de": "unterschreiben", "en": "to sign"}, {"category": "City & services", "de": "anmelden", "en": "to register"}, {"category": "City & services", "de": "absagen", "en": "to cancel"}, {"category": "City & services", "de": "vereinbaren", "en": "to arrange"}, {"category": "City & services", "de": "warten", "en": "to wait"}, {"category": "City & services", "de": "dringend", "en": "urgent"}, {"category": "City & services", "de": "erreichbar", "en": "reachable"}, {"category": "City & services", "de": "die Verspätung", "en": "delay"}, {"category": "City & services", "de": "die Postleitzahl", "en": "postal code"}, {"category": "City & services", "de": "die Durchsage", "en": "announcement"}, {"category": "City & services", "de": "der Schalter", "en": "counter"}, {"category": "City & services", "de": "der Geldautomat", "en": "ATM"}, {"category": "City & services", "de": "das Bürgeramt", "en": "citizens' office"}, {"category": "City & services", "de": "die Sprechstunde", "en": "consultation hours"}, {"category": "City & services", "de": "der Notruf", "en": "emergency call"}, {"category": "City & services", "de": "die Nachricht", "en": "message"}, {"category": "City & services", "de": "die Sendung", "en": "parcel"}, {"category": "City & services", "de": "der Brief", "en": "letter"}, {"category": "City & services", "de": "der Umschlag", "en": "envelope"}, {"category": "City & services", "de": "die Briefmarke", "en": "stamp"}, {"category": "City & services", "de": "schicken", "en": "to send"}, {"category": "City & services", "de": "bekommen", "en": "to receive"}, {"category": "City & services", "de": "telefonieren", "en": "to talk on the phone"}, {"category": "City & services", "de": "erklären", "en": "to explain"}, {"category": "City & services", "de": "fragen", "en": "to ask"}, {"category": "City & services", "de": "antworten", "en": "to answer"}, {"category": "City & services", "de": "die Information", "en": "information"}, {"category": "City & services", "de": "der Weg", "en": "way"}, {"category": "City & services", "de": "der Platz", "en": "square"}, {"category": "City & services", "de": "die Brücke", "en": "bridge"}, {"category": "City & services", "de": "die Sehenswürdigkeit", "en": "sight"}, {"category": "City & services", "de": "der Park", "en": "park"}, {"category": "City & services", "de": "die Bank", "en": "bench/bank"}, {"category": "Work & learning", "de": "der Arbeitsplatz", "en": "workplace"}, {"category": "Work & learning", "de": "die Firma", "en": "company"}, {"category": "Work & learning", "de": "der Mitarbeiter", "en": "employee"}, {"category": "Work & learning", "de": "die Mitarbeiterin", "en": "employee"}, {"category": "Work & learning", "de": "der Kunde", "en": "customer"}, {"category": "Work & learning", "de": "die Kundin", "en": "customer"}, {"category": "Work & learning", "de": "der Lebenslauf", "en": "CV"}, {"category": "Work & learning", "de": "das Vorstellungsgespräch", "en": "job interview"}, {"category": "Work & learning", "de": "die Stelle", "en": "position"}, {"category": "Work & learning", "de": "die Bewerbung", "en": "application"}, {"category": "Work & learning", "de": "das Praktikum", "en": "internship"}, {"category": "Work & learning", "de": "die Erfahrung", "en": "experience"}, {"category": "Work & learning", "de": "die Aufgabe", "en": "task"}, {"category": "Work & learning", "de": "das Projekt", "en": "project"}, {"category": "Work & learning", "de": "die Besprechung", "en": "meeting"}, {"category": "Work & learning", "de": "die Schicht", "en": "shift"}, {"category": "Work & learning", "de": "die Arbeitszeit", "en": "working hours"}, {"category": "Work & learning", "de": "der Feierabend", "en": "end of workday"}, {"category": "Work & learning", "de": "das Gehalt", "en": "salary"}, {"category": "Work & learning", "de": "der Lohn", "en": "wage"}, {"category": "Work & learning", "de": "die Überstunde", "en": "overtime"}, {"category": "Work & learning", "de": "die Abteilung", "en": "department"}, {"category": "Work & learning", "de": "die Werkstatt", "en": "workshop"}, {"category": "Work & learning", "de": "die Fabrik", "en": "factory"}, {"category": "Work & learning", "de": "der Unterricht", "en": "lesson"}, {"category": "Work & learning", "de": "die Prüfung", "en": "exam"}, {"category": "Work & learning", "de": "das Zeugnis", "en": "certificate"}, {"category": "Work & learning", "de": "die Note", "en": "grade"}, {"category": "Work & learning", "de": "das Fach", "en": "subject"}, {"category": "Work & learning", "de": "der Stundenplan", "en": "timetable"}, {"category": "Work & learning", "de": "die Hausaufgabe", "en": "homework"}, {"category": "Work & learning", "de": "die Übung", "en": "exercise"}, {"category": "Work & learning", "de": "die Aussprache", "en": "pronunciation"}, {"category": "Work & learning", "de": "der Wortschatz", "en": "vocabulary"}, {"category": "Work & learning", "de": "wiederholen", "en": "to repeat"}, {"category": "Work & learning", "de": "bestehen", "en": "to pass"}, {"category": "Work & learning", "de": "durchfallen", "en": "to fail"}, {"category": "Work & learning", "de": "sich vorbereiten", "en": "to prepare"}, {"category": "Work & learning", "de": "sich bewerben", "en": "to apply"}, {"category": "Work & learning", "de": "verdienen", "en": "to earn"}, {"category": "Work & learning", "de": "kündigen", "en": "to resign"}, {"category": "Work & learning", "de": "einstellen", "en": "to hire"}, {"category": "Work & learning", "de": "teilnehmen", "en": "to participate"}, {"category": "Work & learning", "de": "fleißig", "en": "hard-working"}, {"category": "Work & learning", "de": "arbeitslos", "en": "unemployed"}, {"category": "Work & learning", "de": "selbstständig", "en": "self-employed"}, {"category": "Work & learning", "de": "erfahren", "en": "experienced"}, {"category": "Work & learning", "de": "erfolgreich", "en": "successful"}, {"category": "Work & learning", "de": "schriftlich", "en": "written"}, {"category": "Work & learning", "de": "mündlich", "en": "oral"}, {"category": "Work & learning", "de": "die Zukunft", "en": "future"}, {"category": "Work & learning", "de": "die Bescheinigung", "en": "certificate"}, {"category": "Work & learning", "de": "die Bewerbung", "en": "application"}, {"category": "Work & learning", "de": "die Ausbildung", "en": "training"}, {"category": "Work & learning", "de": "der Beruf", "en": "profession"}, {"category": "Work & learning", "de": "die Kollegin", "en": "colleague"}, {"category": "Work & learning", "de": "der Kollege", "en": "colleague"}, {"category": "Work & learning", "de": "die Chefin", "en": "boss"}, {"category": "Work & learning", "de": "der Chef", "en": "boss"}, {"category": "Work & learning", "de": "die Pause", "en": "break"}, {"category": "Work & learning", "de": "der Urlaub", "en": "leave"}, {"category": "Work & learning", "de": "krankgeschrieben", "en": "on sick leave"}, {"category": "Work & learning", "de": "die Kündigung", "en": "termination"}, {"category": "Work & learning", "de": "der Vertrag", "en": "contract"}, {"category": "Work & learning", "de": "die Werkzeuge", "en": "tools"}, {"category": "Work & learning", "de": "der Terminplan", "en": "schedule"}, {"category": "Work & learning", "de": "die Fortbildung", "en": "further training"}, {"category": "Work & learning", "de": "der Teilnehmer", "en": "participant"}, {"category": "Work & learning", "de": "die Teilnehmerin", "en": "participant"}, {"category": "Work & learning", "de": "der Kursleiter", "en": "course leader"}, {"category": "Work & learning", "de": "die Kursleiterin", "en": "course leader"}, {"category": "Work & learning", "de": "das Wörterbuch", "en": "dictionary"}, {"category": "Work & learning", "de": "das Heft", "en": "exercise book"}, {"category": "Work & learning", "de": "der Bleistift", "en": "pencil"}, {"category": "Work & learning", "de": "der Stift", "en": "pen"}, {"category": "Work & learning", "de": "die Tafel", "en": "board"}, {"category": "Work & learning", "de": "der Fehler", "en": "mistake"}, {"category": "Work & learning", "de": "die Lösung", "en": "solution"}, {"category": "Work & learning", "de": "die Frage", "en": "question"}, {"category": "Work & learning", "de": "die Antwort", "en": "answer"}, {"category": "Work & learning", "de": "der Anfang", "en": "beginning"}, {"category": "Work & learning", "de": "das Ende", "en": "end"}, {"category": "Work & learning", "de": "anfangen", "en": "to begin"}, {"category": "Work & learning", "de": "aufhören", "en": "to stop"}, {"category": "Work & learning", "de": "erklären", "en": "to explain"}, {"category": "Work & learning", "de": "üben", "en": "to practise"}, {"category": "Work & learning", "de": "lernen", "en": "to learn"}, {"category": "Work & learning", "de": "rechnen", "en": "to calculate"}, {"category": "Work & learning", "de": "verbessern", "en": "to improve"}, {"category": "Travel & transport", "de": "das Reiseziel", "en": "destination"}, {"category": "Travel & transport", "de": "die Unterkunft", "en": "accommodation"}, {"category": "Travel & transport", "de": "die Jugendherberge", "en": "youth hostel"}, {"category": "Travel & transport", "de": "die Pension", "en": "guesthouse"}, {"category": "Travel & transport", "de": "die Übernachtung", "en": "overnight stay"}, {"category": "Travel & transport", "de": "das Einzelzimmer", "en": "single room"}, {"category": "Travel & transport", "de": "das Doppelzimmer", "en": "double room"}, {"category": "Travel & transport", "de": "die Reservierung", "en": "reservation"}, {"category": "Travel & transport", "de": "die Buchung", "en": "booking"}, {"category": "Travel & transport", "de": "das Gepäck", "en": "luggage"}, {"category": "Travel & transport", "de": "der Reisepass", "en": "passport"}, {"category": "Travel & transport", "de": "die Fahrkarte", "en": "travel ticket"}, {"category": "Travel & transport", "de": "der Fahrplan", "en": "timetable"}, {"category": "Travel & transport", "de": "die Abfahrt", "en": "departure"}, {"category": "Travel & transport", "de": "die Ankunft", "en": "arrival"}, {"category": "Travel & transport", "de": "der Bahnsteig", "en": "platform"}, {"category": "Travel & transport", "de": "das Gleis", "en": "track"}, {"category": "Travel & transport", "de": "die S-Bahn", "en": "urban train"}, {"category": "Travel & transport", "de": "die U-Bahn", "en": "underground"}, {"category": "Travel & transport", "de": "die Straßenbahn", "en": "tram"}, {"category": "Travel & transport", "de": "die Fähre", "en": "ferry"}, {"category": "Travel & transport", "de": "der Verkehr", "en": "traffic"}, {"category": "Travel & transport", "de": "der Stau", "en": "traffic jam"}, {"category": "Travel & transport", "de": "die Baustelle", "en": "roadworks"}, {"category": "Travel & transport", "de": "die Umleitung", "en": "detour"}, {"category": "Travel & transport", "de": "die Verbindung", "en": "connection"}, {"category": "Travel & transport", "de": "der Anschluss", "en": "connection"}, {"category": "Travel & transport", "de": "umsteigen", "en": "to change trains"}, {"category": "Travel & transport", "de": "einsteigen", "en": "to get on"}, {"category": "Travel & transport", "de": "aussteigen", "en": "to get off"}, {"category": "Travel & transport", "de": "abfahren", "en": "to depart"}, {"category": "Travel & transport", "de": "ankommen", "en": "to arrive"}, {"category": "Travel & transport", "de": "buchen", "en": "to book"}, {"category": "Travel & transport", "de": "reservieren", "en": "to reserve"}, {"category": "Travel & transport", "de": "packen", "en": "to pack"}, {"category": "Travel & transport", "de": "verpassen", "en": "to miss"}, {"category": "Travel & transport", "de": "abholen", "en": "to pick up"}, {"category": "Travel & transport", "de": "mitnehmen", "en": "to take along"}, {"category": "Travel & transport", "de": "die Grenze", "en": "border"}, {"category": "Travel & transport", "de": "das Ausland", "en": "abroad"}, {"category": "Travel & transport", "de": "die Führung", "en": "guided tour"}, {"category": "Travel & transport", "de": "der Ausflug", "en": "excursion"}, {"category": "Travel & transport", "de": "die Landschaft", "en": "landscape"}, {"category": "Travel & transport", "de": "der Sonnenschirm", "en": "parasol"}, {"category": "Travel & transport", "de": "die Sonnencreme", "en": "sunscreen"}, {"category": "Travel & transport", "de": "der Badeanzug", "en": "swimsuit"}, {"category": "Travel & transport", "de": "die Badehose", "en": "swimming trunks"}, {"category": "Travel & transport", "de": "der Fahrgast", "en": "passenger"}, {"category": "Travel & transport", "de": "der Parkplatz", "en": "parking lot"}, {"category": "Travel & transport", "de": "die Tankstelle", "en": "petrol station"}, {"category": "Travel & transport", "de": "die Panne", "en": "breakdown"}, {"category": "Travel & transport", "de": "die Reiseversicherung", "en": "travel insurance"}, {"category": "Travel & transport", "de": "die Sehenswürdigkeit", "en": "sight"}, {"category": "Travel & transport", "de": "die Jugendherberge", "en": "youth hostel"}, {"category": "Travel & transport", "de": "die Rezeption", "en": "reception"}, {"category": "Travel & transport", "de": "die Übernachtung", "en": "overnight stay"}, {"category": "Travel & transport", "de": "der Koffer", "en": "suitcase"}, {"category": "Travel & transport", "de": "der Rucksack", "en": "backpack"}, {"category": "Travel & transport", "de": "die Tasche", "en": "bag"}, {"category": "Travel & transport", "de": "die Fahrkarte", "en": "ticket"}, {"category": "Travel & transport", "de": "die Straßenkarte", "en": "road map"}, {"category": "Travel & transport", "de": "der Bahnhof", "en": "station"}, {"category": "Travel & transport", "de": "die Haltestelle", "en": "stop"}, {"category": "Travel & transport", "de": "das Taxi", "en": "taxi"}, {"category": "Travel & transport", "de": "der Fahrkartenautomat", "en": "ticket machine"}, {"category": "Travel & transport", "de": "der Sitzplatz", "en": "seat"}, {"category": "Travel & transport", "de": "das Abteil", "en": "compartment"}, {"category": "Travel & transport", "de": "der Schaffner", "en": "conductor"}, {"category": "Travel & transport", "de": "die Durchsage", "en": "announcement"}, {"category": "Travel & transport", "de": "die Abfahrtstafel", "en": "departure board"}, {"category": "Travel & transport", "de": "der Urlaub", "en": "holiday"}, {"category": "Travel & transport", "de": "die Ferien", "en": "holidays"}, {"category": "Travel & transport", "de": "die Reise", "en": "trip"}, {"category": "Travel & transport", "de": "die Rückfahrt", "en": "return trip"}, {"category": "Travel & transport", "de": "die Hinfahrt", "en": "outward journey"}, {"category": "Travel & transport", "de": "die Ankunft", "en": "arrival"}, {"category": "Travel & transport", "de": "der Ausweis", "en": "ID"}, {"category": "Travel & transport", "de": "der Kofferraum", "en": "boot/trunk"}, {"category": "Travel & transport", "de": "die Richtung", "en": "direction"}, {"category": "Travel & transport", "de": "der Fahrpreis", "en": "fare"}, {"category": "Travel & transport", "de": "günstig", "en": "good value"}, {"category": "Travel & transport", "de": "bequem", "en": "comfortable"}, {"category": "Travel & transport", "de": "die Strecke", "en": "route"}, {"category": "Travel & transport", "de": "die Entfernung", "en": "distance"}, {"category": "Travel & transport", "de": "die Fahrzeit", "en": "travel time"}, {"category": "Health & body", "de": "der Körper", "en": "body"}, {"category": "Health & body", "de": "das Gesicht", "en": "face"}, {"category": "Health & body", "de": "das Auge", "en": "eye"}, {"category": "Health & body", "de": "das Ohr", "en": "ear"}, {"category": "Health & body", "de": "die Nase", "en": "nose"}, {"category": "Health & body", "de": "der Mund", "en": "mouth"}, {"category": "Health & body", "de": "der Zahn", "en": "tooth"}, {"category": "Health & body", "de": "der Hals", "en": "neck/throat"}, {"category": "Health & body", "de": "die Schulter", "en": "shoulder"}, {"category": "Health & body", "de": "der Arm", "en": "arm"}, {"category": "Health & body", "de": "die Hand", "en": "hand"}, {"category": "Health & body", "de": "der Finger", "en": "finger"}, {"category": "Health & body", "de": "der Rücken", "en": "back"}, {"category": "Health & body", "de": "der Bauch", "en": "stomach"}, {"category": "Health & body", "de": "das Bein", "en": "leg"}, {"category": "Health & body", "de": "das Knie", "en": "knee"}, {"category": "Health & body", "de": "der Fuß", "en": "foot"}, {"category": "Health & body", "de": "das Herz", "en": "heart"}, {"category": "Health & body", "de": "die Erkältung", "en": "cold"}, {"category": "Health & body", "de": "der Husten", "en": "cough"}, {"category": "Health & body", "de": "der Schnupfen", "en": "runny nose"}, {"category": "Health & body", "de": "das Fieber", "en": "fever"}, {"category": "Health & body", "de": "der Schmerz", "en": "pain"}, {"category": "Health & body", "de": "die Kopfschmerzen", "en": "headache"}, {"category": "Health & body", "de": "die Bauchschmerzen", "en": "stomach ache"}, {"category": "Health & body", "de": "die Zahnschmerzen", "en": "toothache"}, {"category": "Health & body", "de": "die Allergie", "en": "allergy"}, {"category": "Health & body", "de": "die Verletzung", "en": "injury"}, {"category": "Health & body", "de": "der Notfall", "en": "emergency"}, {"category": "Health & body", "de": "die Tablette", "en": "pill"}, {"category": "Health & body", "de": "das Medikament", "en": "medicine"}, {"category": "Health & body", "de": "das Rezept", "en": "prescription"}, {"category": "Health & body", "de": "die Salbe", "en": "ointment"}, {"category": "Health & body", "de": "das Pflaster", "en": "plaster"}, {"category": "Health & body", "de": "die Spritze", "en": "injection"}, {"category": "Health & body", "de": "die Untersuchung", "en": "examination"}, {"category": "Health & body", "de": "die Behandlung", "en": "treatment"}, {"category": "Health & body", "de": "die Krankenkasse", "en": "health insurer"}, {"category": "Health & body", "de": "die Gesundheitskarte", "en": "health card"}, {"category": "Health & body", "de": "der Notdienst", "en": "emergency service"}, {"category": "Health & body", "de": "der Rettungswagen", "en": "ambulance"}, {"category": "Health & body", "de": "die Notaufnahme", "en": "emergency room"}, {"category": "Health & body", "de": "der Patient", "en": "patient"}, {"category": "Health & body", "de": "die Patientin", "en": "patient"}, {"category": "Health & body", "de": "fit", "en": "fit"}, {"category": "Health & body", "de": "schwach", "en": "weak"}, {"category": "Health & body", "de": "gefährlich", "en": "dangerous"}, {"category": "Health & body", "de": "weh tun", "en": "to hurt"}, {"category": "Health & body", "de": "husten", "en": "to cough"}, {"category": "Health & body", "de": "niesen", "en": "to sneeze"}, {"category": "Health & body", "de": "atmen", "en": "to breathe"}, {"category": "Health & body", "de": "untersuchen", "en": "to examine"}, {"category": "Health & body", "de": "behandeln", "en": "to treat"}, {"category": "Health & body", "de": "verschreiben", "en": "to prescribe"}, {"category": "Health & body", "de": "einnehmen", "en": "to take medicine"}, {"category": "Health & body", "de": "sich ausruhen", "en": "to rest"}, {"category": "Health & body", "de": "sich verletzen", "en": "to injure oneself"}, {"category": "Health & body", "de": "sich bewegen", "en": "to move"}, {"category": "Health & body", "de": "die Ernährung", "en": "diet"}, {"category": "Health & body", "de": "die Entspannung", "en": "relaxation"}, {"category": "Health & body", "de": "der Stress", "en": "stress"}, {"category": "Health & body", "de": "der Hausarzt", "en": "family doctor"}, {"category": "Health & body", "de": "die Hausärztin", "en": "family doctor"}, {"category": "Health & body", "de": "der Zahnarzt", "en": "dentist"}, {"category": "Health & body", "de": "die Zahnärztin", "en": "dentist"}, {"category": "Health & body", "de": "die Temperatur", "en": "temperature"}, {"category": "Health & body", "de": "die Praxis", "en": "medical practice"}, {"category": "Health & body", "de": "die Sprechstunde", "en": "consultation hours"}, {"category": "Health & body", "de": "die Beschwerden", "en": "symptoms"}, {"category": "Health & body", "de": "die Wunde", "en": "wound"}, {"category": "Health & body", "de": "der Verband", "en": "bandage"}, {"category": "Health & body", "de": "der Durchfall", "en": "diarrhoea"}, {"category": "Health & body", "de": "die Übelkeit", "en": "nausea"}, {"category": "Health & body", "de": "schwindelig", "en": "dizzy"}, {"category": "Health & body", "de": "bluten", "en": "to bleed"}, {"category": "Health & body", "de": "brechen", "en": "to vomit/break"}, {"category": "Health & body", "de": "die Ruhe", "en": "rest"}, {"category": "Health & body", "de": "die Bewegung", "en": "exercise"}, {"category": "Health & body", "de": "gesund", "en": "healthy"}, {"category": "Health & body", "de": "krank", "en": "ill"}, {"category": "Health & body", "de": "müde", "en": "tired"}, {"category": "Health & body", "de": "die Apotheke", "en": "pharmacy"}, {"category": "Health & body", "de": "der Notruf", "en": "emergency number"}, {"category": "Health & body", "de": "der Unfall", "en": "accident"}, {"category": "Health & body", "de": "die Hilfe", "en": "help"}, {"category": "Health & body", "de": "der Termin", "en": "appointment"}, {"category": "Health & body", "de": "der Arzt", "en": "doctor"}, {"category": "Health & body", "de": "die Ärztin", "en": "doctor"}, {"category": "Leisure & media", "de": "der Wettbewerb", "en": "competition"}, {"category": "Leisure & media", "de": "der Spaziergang", "en": "walk"}, {"category": "Leisure & media", "de": "die Wanderung", "en": "hike"}, {"category": "Leisure & media", "de": "die Fahrradtour", "en": "bike tour"}, {"category": "Leisure & media", "de": "das Schwimmen", "en": "swimming"}, {"category": "Leisure & media", "de": "das Fußballspiel", "en": "football match"}, {"category": "Leisure & media", "de": "die Mannschaft", "en": "team"}, {"category": "Leisure & media", "de": "der Spieler", "en": "player"}, {"category": "Leisure & media", "de": "die Spielerin", "en": "player"}, {"category": "Leisure & media", "de": "gewinnen", "en": "to win"}, {"category": "Leisure & media", "de": "verlieren", "en": "to lose"}, {"category": "Leisure & media", "de": "trainieren", "en": "to train"}, {"category": "Leisure & media", "de": "mitmachen", "en": "to join in"}, {"category": "Leisure & media", "de": "spazieren gehen", "en": "to go for a walk"}, {"category": "Leisure & media", "de": "wandern", "en": "to hike"}, {"category": "Leisure & media", "de": "fotografieren", "en": "to take photos"}, {"category": "Leisure & media", "de": "sammeln", "en": "to collect"}, {"category": "Leisure & media", "de": "malen", "en": "to paint"}, {"category": "Leisure & media", "de": "basteln", "en": "to do crafts"}, {"category": "Leisure & media", "de": "singen", "en": "to sing"}, {"category": "Leisure & media", "de": "tanzen", "en": "to dance"}, {"category": "Leisure & media", "de": "backen", "en": "to bake"}, {"category": "Leisure & media", "de": "die Zeitschrift", "en": "magazine"}, {"category": "Leisure & media", "de": "die Komödie", "en": "comedy"}, {"category": "Leisure & media", "de": "der Krimi", "en": "crime story"}, {"category": "Leisure & media", "de": "die Serie", "en": "series"}, {"category": "Leisure & media", "de": "die Sendung", "en": "programme"}, {"category": "Leisure & media", "de": "die Nachrichten", "en": "news"}, {"category": "Leisure & media", "de": "das Konzert", "en": "concert"}, {"category": "Leisure & media", "de": "das Lied", "en": "song"}, {"category": "Leisure & media", "de": "der Sänger", "en": "singer"}, {"category": "Leisure & media", "de": "die Band", "en": "band"}, {"category": "Leisure & media", "de": "die Ausstellung", "en": "exhibition"}, {"category": "Leisure & media", "de": "die Eintrittskarte", "en": "admission ticket"}, {"category": "Leisure & media", "de": "die Veranstaltung", "en": "event"}, {"category": "Leisure & media", "de": "die Kultur", "en": "culture"}, {"category": "Leisure & media", "de": "die Kunst", "en": "art"}, {"category": "Leisure & media", "de": "die Kamera", "en": "camera"}, {"category": "Leisure & media", "de": "die Werbung", "en": "advertising"}, {"category": "Leisure & media", "de": "beliebt", "en": "popular"}, {"category": "Leisure & media", "de": "berühmt", "en": "famous"}, {"category": "Leisure & media", "de": "digital", "en": "digital"}, {"category": "Leisure & media", "de": "herunterladen", "en": "to download"}, {"category": "Leisure & media", "de": "einschalten", "en": "to switch on"}, {"category": "Leisure & media", "de": "ausschalten", "en": "to switch off"}, {"category": "Leisure & media", "de": "speichern", "en": "to save"}, {"category": "Leisure & media", "de": "teilen", "en": "to share"}, {"category": "Leisure & media", "de": "klicken", "en": "to click"}, {"category": "Leisure & media", "de": "der Bildschirm", "en": "screen"}, {"category": "Leisure & media", "de": "der Lautsprecher", "en": "speaker"}, {"category": "Leisure & media", "de": "die Kopfhörer", "en": "headphones"}, {"category": "Leisure & media", "de": "das soziale Netzwerk", "en": "social network"}, {"category": "Leisure & media", "de": "das Hobby", "en": "hobby"}, {"category": "Leisure & media", "de": "der Verein", "en": "club"}, {"category": "Leisure & media", "de": "das Training", "en": "training"}, {"category": "Leisure & media", "de": "der Film", "en": "film"}, {"category": "Leisure & media", "de": "das Museum", "en": "museum"}, {"category": "Leisure & media", "de": "das Theater", "en": "theatre"}, {"category": "Leisure & media", "de": "die Eintrittskarte", "en": "entry ticket"}, {"category": "Leisure & media", "de": "der Eintritt", "en": "admission"}, {"category": "Leisure & media", "de": "das Programm", "en": "programme"}, {"category": "Leisure & media", "de": "die Freizeit", "en": "free time"}, {"category": "Leisure & media", "de": "die Musik", "en": "music"}, {"category": "Leisure & media", "de": "das Internet", "en": "internet"}, {"category": "Leisure & media", "de": "das Radio", "en": "radio"}, {"category": "Leisure & media", "de": "das Fernsehen", "en": "television"}, {"category": "Leisure & media", "de": "das Foto", "en": "photo"}, {"category": "Leisure & media", "de": "die Datei", "en": "file"}, {"category": "Leisure & media", "de": "das Passwort", "en": "password"}, {"category": "Leisure & media", "de": "die Meinung", "en": "opinion"}, {"category": "Leisure & media", "de": "interessant", "en": "interesting"}, {"category": "Leisure & media", "de": "langweilig", "en": "boring"}, {"category": "Leisure & media", "de": "spannend", "en": "exciting"}, {"category": "Leisure & media", "de": "bekannt", "en": "known"}, {"category": "Leisure & media", "de": "das Spiel", "en": "game"}, {"category": "Leisure & media", "de": "die Freizeitaktivität", "en": "leisure activity"}, {"category": "Leisure & media", "de": "sich interessieren für", "en": "to be interested in"}, {"category": "Leisure & media", "de": "am liebsten", "en": "most of all"}, {"category": "Leisure & media", "de": "die Gitarre", "en": "guitar"}, {"category": "Leisure & media", "de": "das Instrument", "en": "instrument"}, {"category": "Leisure & media", "de": "die Bühne", "en": "stage"}, {"category": "Leisure & media", "de": "der Schauspieler", "en": "actor"}, {"category": "Leisure & media", "de": "die Schauspielerin", "en": "actress"}, {"category": "Leisure & media", "de": "der Eintritt", "en": "admission"}, {"category": "Leisure & media", "de": "die Eintrittskarte", "en": "ticket"}, {"category": "Leisure & media", "de": "die Freizeit", "en": "free time"}, {"category": "Nature & environment", "de": "die Landschaft", "en": "landscape"}, {"category": "Nature & environment", "de": "die Natur", "en": "nature"}, {"category": "Nature & environment", "de": "der Wald", "en": "forest"}, {"category": "Nature & environment", "de": "der Baum", "en": "tree"}, {"category": "Nature & environment", "de": "die Pflanze", "en": "plant"}, {"category": "Nature & environment", "de": "die Blume", "en": "flower"}, {"category": "Nature & environment", "de": "das Gras", "en": "grass"}, {"category": "Nature & environment", "de": "der Berg", "en": "mountain"}, {"category": "Nature & environment", "de": "das Tal", "en": "valley"}, {"category": "Nature & environment", "de": "der See", "en": "lake"}, {"category": "Nature & environment", "de": "der Fluss", "en": "river"}, {"category": "Nature & environment", "de": "das Meer", "en": "sea"}, {"category": "Nature & environment", "de": "der Strand", "en": "beach"}, {"category": "Nature & environment", "de": "die Insel", "en": "island"}, {"category": "Nature & environment", "de": "das Feld", "en": "field"}, {"category": "Nature & environment", "de": "der Garten", "en": "garden"}, {"category": "Nature & environment", "de": "der Himmel", "en": "sky"}, {"category": "Nature & environment", "de": "die Sonne", "en": "sun"}, {"category": "Nature & environment", "de": "die Wolke", "en": "cloud"}, {"category": "Nature & environment", "de": "der Regen", "en": "rain"}, {"category": "Nature & environment", "de": "der Schnee", "en": "snow"}, {"category": "Nature & environment", "de": "der Wind", "en": "wind"}, {"category": "Nature & environment", "de": "der Sturm", "en": "storm"}, {"category": "Nature & environment", "de": "das Gewitter", "en": "thunderstorm"}, {"category": "Nature & environment", "de": "der Nebel", "en": "fog"}, {"category": "Nature & environment", "de": "die Temperatur", "en": "temperature"}, {"category": "Nature & environment", "de": "der Grad", "en": "degree"}, {"category": "Nature & environment", "de": "sonnig", "en": "sunny"}, {"category": "Nature & environment", "de": "bewölkt", "en": "cloudy"}, {"category": "Nature & environment", "de": "regnerisch", "en": "rainy"}, {"category": "Nature & environment", "de": "windig", "en": "windy"}, {"category": "Nature & environment", "de": "trocken", "en": "dry"}, {"category": "Nature & environment", "de": "nass", "en": "wet"}, {"category": "Nature & environment", "de": "warm", "en": "warm"}, {"category": "Nature & environment", "de": "heiß", "en": "hot"}, {"category": "Nature & environment", "de": "kühl", "en": "cool"}, {"category": "Nature & environment", "de": "kalt", "en": "cold"}, {"category": "Nature & environment", "de": "frieren", "en": "to freeze"}, {"category": "Nature & environment", "de": "scheinen", "en": "to shine"}, {"category": "Nature & environment", "de": "wehen", "en": "to blow"}, {"category": "Nature & environment", "de": "es regnet", "en": "it is raining"}, {"category": "Nature & environment", "de": "es schneit", "en": "it is snowing"}, {"category": "Nature & environment", "de": "die Jahreszeit", "en": "season"}, {"category": "Nature & environment", "de": "der Frühling", "en": "spring"}, {"category": "Nature & environment", "de": "der Sommer", "en": "summer"}, {"category": "Nature & environment", "de": "der Herbst", "en": "autumn"}, {"category": "Nature & environment", "de": "der Winter", "en": "winter"}, {"category": "Nature & environment", "de": "das Tier", "en": "animal"}, {"category": "Nature & environment", "de": "der Hund", "en": "dog"}, {"category": "Nature & environment", "de": "die Katze", "en": "cat"}, {"category": "Nature & environment", "de": "der Vogel", "en": "bird"}, {"category": "Nature & environment", "de": "das Pferd", "en": "horse"}, {"category": "Nature & environment", "de": "die Kuh", "en": "cow"}, {"category": "Nature & environment", "de": "das Schaf", "en": "sheep"}, {"category": "Nature & environment", "de": "der Regenbogen", "en": "rainbow"}, {"category": "Nature & environment", "de": "die Umwelt", "en": "environment"}, {"category": "Nature & environment", "de": "der Müll", "en": "garbage"}, {"category": "Nature & environment", "de": "recyceln", "en": "to recycle"}, {"category": "Nature & environment", "de": "die Luft", "en": "air"}, {"category": "Nature & environment", "de": "die Erde", "en": "earth"}, {"category": "Nature & environment", "de": "das Feuer", "en": "fire"}, {"category": "Nature & environment", "de": "der Schatten", "en": "shade"}, {"category": "Nature & environment", "de": "der Sonnenaufgang", "en": "sunrise"}, {"category": "Nature & environment", "de": "der Sonnenuntergang", "en": "sunset"}, {"category": "Nature & environment", "de": "die Wettervorhersage", "en": "weather forecast"}, {"category": "Nature & environment", "de": "der Wetterbericht", "en": "weather report"}, {"category": "Nature & environment", "de": "das Klima", "en": "climate"}, {"category": "Nature & environment", "de": "der Umweltschutz", "en": "environmental protection"}, {"category": "Nature & environment", "de": "die Wanderung", "en": "hike"}, {"category": "Nature & environment", "de": "der Ausflug", "en": "excursion"}, {"category": "Nature & environment", "de": "der Campingplatz", "en": "camping site"}, {"category": "Nature & environment", "de": "das Zelt", "en": "tent"}, {"category": "Nature & environment", "de": "die Aussicht", "en": "view"}, {"category": "Nature & environment", "de": "die Küste", "en": "coast"}, {"category": "Nature & environment", "de": "die Richtung", "en": "direction"}, {"category": "Nature & environment", "de": "die Landschaft", "en": "landscape"}, {"category": "Nature & environment", "de": "die Natur", "en": "nature"}, {"category": "Nature & environment", "de": "der Spaziergang", "en": "walk"}, {"category": "Nature & environment", "de": "die Bewegung", "en": "exercise"}, {"category": "Nature & environment", "de": "die Jahreszeit", "en": "season"}, {"category": "Nature & environment", "de": "es ist bewölkt", "en": "it is cloudy"}, {"category": "Nature & environment", "de": "es ist windig", "en": "it is windy"}, {"category": "Core adjectives & connectors", "de": "groß", "en": "big"}, {"category": "Core adjectives & connectors", "de": "klein", "en": "small"}, {"category": "Core adjectives & connectors", "de": "lang", "en": "long"}, {"category": "Core adjectives & connectors", "de": "kurz", "en": "short"}, {"category": "Core adjectives & connectors", "de": "hoch", "en": "high"}, {"category": "Core adjectives & connectors", "de": "niedrig", "en": "low"}, {"category": "Core adjectives & connectors", "de": "breit", "en": "wide"}, {"category": "Core adjectives & connectors", "de": "schmal", "en": "narrow"}, {"category": "Core adjectives & connectors", "de": "dick", "en": "thick"}, {"category": "Core adjectives & connectors", "de": "dünn", "en": "thin"}, {"category": "Core adjectives & connectors", "de": "schwer", "en": "heavy/difficult"}, {"category": "Core adjectives & connectors", "de": "leicht", "en": "light/easy"}, {"category": "Core adjectives & connectors", "de": "schnell", "en": "fast"}, {"category": "Core adjectives & connectors", "de": "langsam", "en": "slow"}, {"category": "Core adjectives & connectors", "de": "stark", "en": "strong"}, {"category": "Core adjectives & connectors", "de": "schwach", "en": "weak"}, {"category": "Core adjectives & connectors", "de": "alt", "en": "old"}, {"category": "Core adjectives & connectors", "de": "jung", "en": "young"}, {"category": "Core adjectives & connectors", "de": "neu", "en": "new"}, {"category": "Core adjectives & connectors", "de": "modern", "en": "modern"}, {"category": "Core adjectives & connectors", "de": "einfach", "en": "simple"}, {"category": "Core adjectives & connectors", "de": "schwierig", "en": "difficult"}, {"category": "Core adjectives & connectors", "de": "wichtig", "en": "important"}, {"category": "Core adjectives & connectors", "de": "richtig", "en": "correct"}, {"category": "Core adjectives & connectors", "de": "falsch", "en": "wrong"}, {"category": "Core adjectives & connectors", "de": "möglich", "en": "possible"}, {"category": "Core adjectives & connectors", "de": "unmöglich", "en": "impossible"}, {"category": "Core adjectives & connectors", "de": "nötig", "en": "necessary"}, {"category": "Core adjectives & connectors", "de": "fertig", "en": "finished"}, {"category": "Core adjectives & connectors", "de": "frei", "en": "free"}, {"category": "Core adjectives & connectors", "de": "besetzt", "en": "occupied"}, {"category": "Core adjectives & connectors", "de": "voll", "en": "full"}, {"category": "Core adjectives & connectors", "de": "leer", "en": "empty"}, {"category": "Core adjectives & connectors", "de": "reich", "en": "rich"}, {"category": "Core adjectives & connectors", "de": "arm", "en": "poor"}, {"category": "Core adjectives & connectors", "de": "unhöflich", "en": "impolite"}, {"category": "Core adjectives & connectors", "de": "bequem", "en": "comfortable"}, {"category": "Core adjectives & connectors", "de": "unbequem", "en": "uncomfortable"}, {"category": "Core adjectives & connectors", "de": "wach", "en": "awake"}, {"category": "Core adjectives & connectors", "de": "froh", "en": "glad"}, {"category": "Core adjectives & connectors", "de": "wütend", "en": "angry"}, {"category": "Core adjectives & connectors", "de": "sicher", "en": "safe/certain"}, {"category": "Core adjectives & connectors", "de": "praktisch", "en": "practical"}, {"category": "Core adjectives & connectors", "de": "ähnlich", "en": "similar"}, {"category": "Core adjectives & connectors", "de": "anders", "en": "different"}, {"category": "Core adjectives & connectors", "de": "gleich", "en": "same"}, {"category": "Core adjectives & connectors", "de": "besonders", "en": "especially"}, {"category": "Core adjectives & connectors", "de": "vielleicht", "en": "maybe"}, {"category": "Core adjectives & connectors", "de": "wahrscheinlich", "en": "probably"}, {"category": "Core adjectives & connectors", "de": "wirklich", "en": "really"}, {"category": "Core adjectives & connectors", "de": "leider", "en": "unfortunately"}, {"category": "Core adjectives & connectors", "de": "deshalb", "en": "therefore"}, {"category": "Core adjectives & connectors", "de": "trotzdem", "en": "nevertheless"}, {"category": "Core adjectives & connectors", "de": "sondern", "en": "but rather"}, {"category": "Core adjectives & connectors", "de": "obwohl", "en": "although"}, {"category": "Core adjectives & connectors", "de": "also", "en": "so"}, {"category": "Core adjectives & connectors", "de": "zuerst", "en": "first"}, {"category": "Core adjectives & connectors", "de": "schließlich", "en": "finally"}, {"category": "Core adjectives & connectors", "de": "zum Beispiel", "en": "for example"}, {"category": "Core adjectives & connectors", "de": "noch", "en": "still/yet"}, {"category": "Core adjectives & connectors", "de": "schon", "en": "already"}, {"category": "Core adjectives & connectors", "de": "erst", "en": "only/not until"}, {"category": "Core adjectives & connectors", "de": "gerade", "en": "just"}, {"category": "Core adjectives & connectors", "de": "fast", "en": "almost"}, {"category": "Core adjectives & connectors", "de": "genug", "en": "enough"}, {"category": "Core adjectives & connectors", "de": "ziemlich", "en": "quite"}, {"category": "Core adjectives & connectors", "de": "überall", "en": "everywhere"}, {"category": "Core adjectives & connectors", "de": "irgendwo", "en": "somewhere"}, {"category": "Core adjectives & connectors", "de": "nirgendwo", "en": "nowhere"}, {"category": "Core adjectives & connectors", "de": "außerdem", "en": "besides"}, {"category": "Core adjectives & connectors", "de": "danach", "en": "afterwards"}, {"category": "Core adjectives & connectors", "de": "vorher", "en": "beforehand"}, {"category": "Core adjectives & connectors", "de": "sofort", "en": "immediately"}, {"category": "Core adjectives & connectors", "de": "selten", "en": "rarely"}, {"category": "Core adjectives & connectors", "de": "meistens", "en": "mostly"}, {"category": "Core adjectives & connectors", "de": "täglich", "en": "daily"}, {"category": "Core adjectives & connectors", "de": "wöchentlich", "en": "weekly"}, {"category": "Core adjectives & connectors", "de": "monatlich", "en": "monthly"}, {"category": "Core adjectives & connectors", "de": "jährlich", "en": "yearly"}, {"category": "Core adjectives & connectors", "de": "lieber", "en": "rather"}, {"category": "Core adjectives & connectors", "de": "am meisten", "en": "most"}, {"category": "Core adjectives & connectors", "de": "am wenigsten", "en": "least"}, {"category": "Core adjectives & connectors", "de": "zusätzlich", "en": "additional"}, {"category": "Core adjectives & connectors", "de": "gemeinsam", "en": "together"}, {"category": "Core adjectives & connectors", "de": "draußen", "en": "outside"}, {"category": "Core adjectives & connectors", "de": "drinnen", "en": "inside"}, {"category": "Core adjectives & connectors", "de": "oben", "en": "above"}, {"category": "Core adjectives & connectors", "de": "unten", "en": "below"}, {"category": "Core adjectives & connectors", "de": "hier", "en": "here"}, {"category": "Core adjectives & connectors", "de": "dort", "en": "there"}, {"category": "Core adjectives & connectors", "de": "vielleicht", "en": "maybe"}, {"category": "Core adjectives & connectors", "de": "genau", "en": "exactly"}, {"category": "Core adjectives & connectors", "de": "ungefähr", "en": "approximately"}, {"category": "Core adjectives & connectors", "de": "mindestens", "en": "at least"}, {"category": "Core adjectives & connectors", "de": "höchstens", "en": "at most"}, {"category": "Core adjectives & connectors", "de": "beinahe", "en": "almost"}, {"category": "Core adjectives & connectors", "de": "fast", "en": "almost"}, {"category": "Core adjectives & connectors", "de": "erstens", "en": "firstly"}, {"category": "Core adjectives & connectors", "de": "daneben", "en": "beside"}, {"category": "Core adjectives & connectors", "de": "deswegen", "en": "for that reason"}, {"category": "Core adjectives & connectors", "de": "denn", "en": "because"}, {"category": "Core adjectives & connectors", "de": "während", "en": "while"}, {"category": "Core adjectives & connectors", "de": "bevor", "en": "before"}, {"category": "Core adjectives & connectors", "de": "nachdem", "en": "after"}, {"category": "Core adjectives & connectors", "de": "wenn", "en": "if/when"}, {"category": "Core adjectives & connectors", "de": "als", "en": "when (past)"}, {"category": "Core adjectives & connectors", "de": "weil", "en": "because"}, {"category": "Core adjectives & connectors", "de": "dass", "en": "that"}, {"category": "Core adjectives & connectors", "de": "aber", "en": "but"}, {"category": "Core adjectives & connectors", "de": "oder", "en": "or"}, {"category": "Core adjectives & connectors", "de": "und", "en": "and"}, {"category": "Core adjectives & connectors", "de": "doch", "en": "however"}, {"category": "Core adjectives & connectors", "de": "darum", "en": "therefore"}, {"category": "Core adjectives & connectors", "de": "sonst", "en": "otherwise"}, {"category": "Core adjectives & connectors", "de": "endlich", "en": "finally"}, {"category": "Core adjectives & connectors", "de": "plötzlich", "en": "suddenly"}, {"category": "Core adjectives & connectors", "de": "normalerweise", "en": "normally"}, {"category": "Core adjectives & connectors", "de": "wirklich", "en": "really"}, {"category": "Common phrases & functions", "de": "Guten Morgen", "en": "good morning"}, {"category": "Common phrases & functions", "de": "Guten Tag", "en": "good day"}, {"category": "Common phrases & functions", "de": "Guten Abend", "en": "good evening"}, {"category": "Common phrases & functions", "de": "Gute Nacht", "en": "good night"}, {"category": "Common phrases & functions", "de": "Auf Wiedersehen", "en": "goodbye"}, {"category": "Common phrases & functions", "de": "Bis bald", "en": "see you soon"}, {"category": "Common phrases & functions", "de": "Bis später", "en": "see you later"}, {"category": "Common phrases & functions", "de": "Wie geht es Ihnen?", "en": "How are you?"}, {"category": "Common phrases & functions", "de": "Wie geht's?", "en": "How are you?"}, {"category": "Common phrases & functions", "de": "Danke schön", "en": "thank you"}, {"category": "Common phrases & functions", "de": "Bitte schön", "en": "you're welcome"}, {"category": "Common phrases & functions", "de": "Entschuldigung", "en": "excuse me"}, {"category": "Common phrases & functions", "de": "Es tut mir leid", "en": "I'm sorry"}, {"category": "Common phrases & functions", "de": "Kein Problem", "en": "no problem"}, {"category": "Common phrases & functions", "de": "Gern geschehen", "en": "you're welcome"}, {"category": "Common phrases & functions", "de": "Natürlich", "en": "of course"}, {"category": "Common phrases & functions", "de": "Das stimmt", "en": "that's right"}, {"category": "Common phrases & functions", "de": "Ich bin einverstanden", "en": "I agree"}, {"category": "Common phrases & functions", "de": "Ich bin dagegen", "en": "I disagree"}, {"category": "Common phrases & functions", "de": "Was meinen Sie?", "en": "What do you think?"}, {"category": "Common phrases & functions", "de": "Ich glaube", "en": "I believe"}, {"category": "Common phrases & functions", "de": "Meiner Meinung nach", "en": "in my opinion"}, {"category": "Common phrases & functions", "de": "Ich hätte gern", "en": "I would like"}, {"category": "Common phrases & functions", "de": "Könnten Sie bitte?", "en": "Could you please?"}, {"category": "Common phrases & functions", "de": "Darf ich?", "en": "May I?"}, {"category": "Common phrases & functions", "de": "Wie viel kostet das?", "en": "How much does it cost?"}, {"category": "Common phrases & functions", "de": "Wo finde ich?", "en": "Where can I find?"}, {"category": "Common phrases & functions", "de": "Wie komme ich zu?", "en": "How do I get to?"}, {"category": "Common phrases & functions", "de": "Wann fährt der Zug?", "en": "When does the train leave?"}, {"category": "Common phrases & functions", "de": "Ich hätte einen Termin", "en": "I have an appointment"}, {"category": "Common phrases & functions", "de": "Gute Besserung", "en": "Get well soon"}, {"category": "Common phrases & functions", "de": "Herzlichen Glückwunsch", "en": "Congratulations"}, {"category": "Common phrases & functions", "de": "Viel Erfolg", "en": "Good luck"}, {"category": "Common phrases & functions", "de": "Viel Spaß", "en": "Have fun"}, {"category": "Common phrases & functions", "de": "Guten Appetit", "en": "Enjoy your meal"}, {"category": "Common phrases & functions", "de": "Prost", "en": "Cheers"}, {"category": "Common phrases & functions", "de": "Zum Mitnehmen", "en": "to take away"}, {"category": "Common phrases & functions", "de": "die Reihe", "en": "queue/row"}, {"category": "Common phrases & functions", "de": "an der Reihe", "en": "one's turn"}, {"category": "Common phrases & functions", "de": "Es gibt", "en": "there is/are"}, {"category": "Common phrases & functions", "de": "Das macht nichts", "en": "that's all right"}, {"category": "Common phrases & functions", "de": "Das ist mir egal", "en": "I don't mind"}, {"category": "Common phrases & functions", "de": "Ich weiß nicht", "en": "I don't know"}, {"category": "Common phrases & functions", "de": "Keine Ahnung", "en": "no idea"}, {"category": "Common phrases & functions", "de": "Das kommt darauf an", "en": "it depends"}, {"category": "Common phrases & functions", "de": "Ich bin gerade dabei", "en": "I'm in the middle of"}, {"category": "Common phrases & functions", "de": "Wie bitte?", "en": "Pardon?"}, {"category": "Common phrases & functions", "de": "Noch einmal bitte", "en": "Once again please"}, {"category": "Common phrases & functions", "de": "Langsamer bitte", "en": "More slowly please"}, {"category": "Common phrases & functions", "de": "Können Sie das wiederholen?", "en": "Can you repeat that?"}, {"category": "Common phrases & functions", "de": "Können Sie mir helfen?", "en": "Can you help me?"}, {"category": "Common phrases & functions", "de": "Ich suche", "en": "I'm looking for"}, {"category": "Common phrases & functions", "de": "Ich brauche", "en": "I need"}, {"category": "Common phrases & functions", "de": "Ich möchte reservieren", "en": "I'd like to reserve"}, {"category": "Common phrases & functions", "de": "Ich möchte bezahlen", "en": "I'd like to pay"}, {"category": "Common phrases & functions", "de": "Stimmt genau", "en": "Exactly"}, {"category": "Common phrases & functions", "de": "Das finde ich gut", "en": "I think that's good"}, {"category": "Common phrases & functions", "de": "Das klingt gut", "en": "That sounds good"}, {"category": "Common phrases & functions", "de": "Leider kann ich nicht", "en": "Unfortunately I can't"}, {"category": "Common phrases & functions", "de": "Vielleicht ein anderes Mal", "en": "Maybe another time"}, {"category": "Common phrases & functions", "de": "Was hältst du davon?", "en": "What do you think of it?"}, {"category": "Common phrases & functions", "de": "Einverstanden", "en": "Agreed"}, {"category": "Common phrases & functions", "de": "Abgemacht", "en": "It's a deal"}, {"category": "Common phrases & functions", "de": "Wie wäre es mit?", "en": "How about?"}, {"category": "Common phrases & functions", "de": "Ich schlage vor", "en": "I suggest"}, {"category": "Common phrases & functions", "de": "Das passt mir gut", "en": "That suits me"}, {"category": "Common phrases & functions", "de": "Ich habe leider keine Zeit", "en": "Unfortunately I don't have time"}, {"category": "Common phrases & functions", "de": "Ich freue mich auf", "en": "I'm looking forward to"}, {"category": "Common phrases & functions", "de": "Viele Grüße", "en": "Best wishes"}, {"category": "Common phrases & functions", "de": "Mit freundlichen Grüßen", "en": "Kind regards"}, {"category": "Common phrases & functions", "de": "Liebe Grüße", "en": "Warm wishes"}, {"category": "Common phrases & functions", "de": "Gute Reise", "en": "Have a good trip"}, {"category": "Common phrases & functions", "de": "Gute Fahrt", "en": "Have a good journey"}, {"category": "Common phrases & functions", "de": "Vorsicht", "en": "Careful"}, {"category": "Common phrases & functions", "de": "Achtung", "en": "Attention"}, {"category": "Common phrases & functions", "de": "Herzlich willkommen", "en": "Welcome"}, {"category": "Common phrases & functions", "de": "Herzlichen Dank", "en": "Many thanks"}, {"category": "Common phrases & functions", "de": "Es tut weh", "en": "It hurts"}, {"category": "Common phrases & functions", "de": "Ich bin allergisch gegen", "en": "I'm allergic to"}, {"category": "Common phrases & functions", "de": "Ich hätte gern die Rechnung", "en": "I'd like the bill"}, {"category": "Common phrases & functions", "de": "Kann ich mit Karte zahlen?", "en": "Can I pay by card?"}, {"category": "Common phrases & functions", "de": "Was empfehlen Sie?", "en": "What do you recommend?"}, {"category": "Common phrases & functions", "de": "Ich reserviere einen Tisch", "en": "I'll reserve a table"}, {"category": "Common phrases & functions", "de": "Ich rufe später zurück", "en": "I'll call back later"}, {"category": "Common phrases & functions", "de": "Bitte warten Sie", "en": "Please wait"}, {"category": "Common phrases & functions", "de": "Ich bin unterwegs", "en": "I'm on my way"}, {"category": "Common phrases & functions", "de": "Ich habe mich verspätet", "en": "I'm delayed"}, {"category": "Common phrases & functions", "de": "Ich komme gleich", "en": "I'll be right there"}];
+
+    const A2_GRAMMAR_MAP = [{"topic": "Nominative and accusative articles", "example": "Der Mann kauft einen Mantel.", "practice": "Identify the subject and direct object."}, {"topic": "Personal pronouns: nominative / accusative / dative", "example": "Ich sehe ihn. Sie hilft mir.", "practice": "Replace nouns with the correct pronoun."}, {"topic": "Possessive articles", "example": "Das ist mein Bruder. Wo ist deine Tasche?", "practice": "Practise mein, dein, sein, ihr, unser, euer, Ihr."}, {"topic": "Dative articles and common dative verbs", "example": "Ich helfe dem Nachbarn.", "practice": "Practise helfen, danken, gefallen, gehören, passen."}, {"topic": "Two-way prepositions: location vs direction", "example": "Das Buch liegt auf dem Tisch. Ich lege es auf den Tisch.", "practice": "Wo? (dative) or Wohin? (accusative)."}, {"topic": "Prepositions with accusative", "example": "Wir gehen durch den Park.", "practice": "Practise durch, für, gegen, ohne, um."}, {"topic": "Prepositions with dative", "example": "Sie fährt mit dem Bus.", "practice": "Practise aus, bei, mit, nach, seit, von, zu."}, {"topic": "Separable verbs", "example": "Ich stehe um sieben Uhr auf.", "practice": "Place the prefix at the end of a main clause."}, {"topic": "Modal verbs", "example": "Du musst arbeiten. Darf ich gehen?", "practice": "Practise können, müssen, wollen, dürfen, sollen, mögen."}, {"topic": "Reflexive verbs", "example": "Ich interessiere mich für Musik.", "practice": "Choose the reflexive pronoun and case."}, {"topic": "Present tense irregular verbs", "example": "Du fährst; er nimmt; sie liest.", "practice": "Practise common vowel-changing forms."}, {"topic": "Perfekt with haben", "example": "Wir haben lange gewartet.", "practice": "Build haben + past participle."}, {"topic": "Perfekt with sein", "example": "Sie ist nach Hause gegangen.", "practice": "Use sein with motion/change-of-state verbs."}, {"topic": "Past participles", "example": "gemacht, gesehen, eingekauft", "practice": "Regular, irregular and separable verb forms."}, {"topic": "Präteritum: sein and haben", "example": "Ich war müde. Wir hatten keine Zeit.", "practice": "Use war and hatte in everyday narration."}, {"topic": "Präteritum: modal verbs", "example": "Er musste früh aufstehen.", "practice": "Practise konnte, musste, wollte, durfte, sollte."}, {"topic": "Word order in statements and questions", "example": "Morgen fahre ich mit dem Zug.", "practice": "Keep the finite verb in position two."}, {"topic": "Time-manner-place order", "example": "Wir fahren morgen mit dem Bus nach Berlin.", "practice": "Order time, manner and place."}, {"topic": "Subordinate clauses: weil / dass", "example": "..., weil ich heute arbeiten muss.", "practice": "Put the conjugated verb at the end."}, {"topic": "Subordinate clauses: wenn", "example": "Wenn es regnet, bleiben wir zu Hause.", "practice": "Use verb-final order for conditions and repeated events."}, {"topic": "Temporal clauses: als / wenn", "example": "Als ich klein war ... Wenn ich Zeit habe ...", "practice": "One-time past vs repeated/present situations."}, {"topic": "Indirect questions with ob / question words", "example": "Ich weiß nicht, ob der Bus kommt.", "practice": "Use verb-final order after ob and question words."}, {"topic": "Imperatives and polite requests", "example": "Komm bitte herein. Können Sie mir helfen?", "practice": "Give instructions and make polite requests."}, {"topic": "Comparative and superlative", "example": "Der Zug ist schneller. Am schnellsten ist die Bahn.", "practice": "Compare places, prices and options."}, {"topic": "Adjective endings: common nominative / accusative", "example": "ein kleiner Garten; eine neue Wohnung", "practice": "Practise adjective + article patterns."}, {"topic": "Demonstratives: dieser / welcher", "example": "Diese Jacke gefällt mir. Welche Größe brauchen Sie?", "practice": "Point out and ask about specific items."}, {"topic": "Indefinite pronouns: man / jemand / niemand", "example": "Hier kann man günstig essen.", "practice": "Talk about people and things generally."}, {"topic": "Question words: wer / wen / wem", "example": "Wer ruft an? Wen besuchst du? Wem hilfst du?", "practice": "Choose by grammatical role."}, {"topic": "Connectors: und / aber / oder / denn / sondern", "example": "Ich komme, aber ich bleibe nicht lange.", "practice": "Join main clauses."}, {"topic": "Connectors: deshalb / trotzdem", "example": "Es regnet. Deshalb bleiben wir zu Hause.", "practice": "Use verb-second order after adverb connectors."}, {"topic": "Subordinate clause: obwohl", "example": "Obwohl ich müde bin, gehe ich zum Kurs.", "practice": "Put the verb at the end of the obwohl clause."}, {"topic": "Future with werden", "example": "Morgen werde ich meine Mutter anrufen.", "practice": "Form werden + infinitive; practise future plans."}, {"topic": "Relative clauses: simple nominative / accusative", "example": "Das ist der Mann, der hier arbeitet.", "practice": "Join descriptions; put the verb at the clause end."}, {"topic": "Purpose: um ... zu", "example": "Ich lerne Deutsch, um in Berlin zu arbeiten.", "practice": "Explain why you do something."}, {"topic": "Time expressions: seit / vor / in / am / um", "example": "Ich wohne seit zwei Jahren hier.", "practice": "Duration, past point, future, date and time."}, {"topic": "Negation: nicht / kein", "example": "Ich habe keinen Termin. Heute arbeite ich nicht.", "practice": "Choose and place the right negator."}, {"topic": "Adverbs of frequency", "example": "Ich fahre meistens mit dem Bus.", "practice": "Describe routines from nie to immer."}, {"topic": "Dates, prices, times and measures", "example": "am 3. Mai; um Viertel nach acht; 2,50 Euro", "practice": "Read/write everyday numbers and units."}, {"topic": "Letters and messages", "example": "Liebe Sara, ... Viele Grüße", "practice": "Use informal and formal openings/closings."}, {"topic": "Location / movement verbs", "example": "Die Kinder spielen im Garten. Sie gehen in den Garten.", "practice": "Pair location and direction with case."}];
+
+    const A2_LISTENING_EXTRA = [{"title": "Family invitation", "context": "Sara invites Ben to her sister's birthday.", "lines": [{"speaker": "Sara", "text": "Hallo Ben, meine Schwester feiert am Samstag Geburtstag. Hast du Zeit?"}, {"speaker": "Ben", "text": "Ja, gern. Wann beginnt die Feier?"}, {"speaker": "Sara", "text": "Um sechs Uhr. Wir treffen uns bei mir zu Hause."}, {"speaker": "Ben", "text": "Soll ich etwas mitbringen?"}, {"speaker": "Sara", "text": "Bring bitte Apfelsaft mit. Kuchen haben wir schon."}], "questions": [{"q": "Wann feiert Saras Schwester?", "opts": ["Am Freitag.", "Am Samstag.", "Am Sonntag."], "ans": 1, "exp": "Sara sagt: am Samstag."}, {"q": "Wann beginnt die Feier?", "opts": ["Um 16 Uhr.", "Um 18 Uhr.", "Um 20 Uhr."], "ans": 1, "exp": "Die Feier beginnt um sechs Uhr abends."}, {"q": "Was soll Ben mitbringen?", "opts": ["Kuchen.", "Apfelsaft.", "Blumen."], "ans": 1, "exp": "Sara bittet Ben um Apfelsaft."}]}, {"title": "Doctor appointment", "context": "A patient calls a doctor's office.", "lines": [{"speaker": "Praxis", "text": "Guten Morgen, Praxis Dr. Weber."}, {"speaker": "Patient", "text": "Guten Morgen. Ich brauche bitte einen Termin. Ich habe seit gestern starke Halsschmerzen."}, {"speaker": "Praxis", "text": "Können Sie morgen um halb zehn kommen?"}, {"speaker": "Patient", "text": "Ja, das passt. Soll ich meine Gesundheitskarte mitbringen?"}, {"speaker": "Praxis", "text": "Ja, bitte. Kommen Sie zehn Minuten früher."}], "questions": [{"q": "Was tut der Person weh?", "opts": ["Der Kopf.", "Der Hals.", "Der Rücken."], "ans": 1, "exp": "Die Person hat Halsschmerzen."}, {"q": "Wann ist der Termin?", "opts": ["Heute um 9:30.", "Morgen um 9:30.", "Morgen um 10:30."], "ans": 1, "exp": "Morgen um halb zehn."}, {"q": "Was soll die Person mitbringen?", "opts": ["Ein Rezept.", "Die Gesundheitskarte.", "Eine Tablette."], "ans": 1, "exp": "Die Praxis bittet um die Gesundheitskarte."}]}, {"title": "Train platform", "context": "Two travellers ask about a train.", "lines": [{"speaker": "A", "text": "Entschuldigung, fährt der Zug nach Köln von Gleis vier?"}, {"speaker": "B", "text": "Nein, der Zug fährt heute von Gleis sieben."}, {"speaker": "A", "text": "Gibt es eine Verspätung?"}, {"speaker": "B", "text": "Ja, ungefähr fünfzehn Minuten. Er kommt um 11:20 Uhr."}, {"speaker": "A", "text": "Danke. Dann warte ich hier."}], "questions": [{"q": "Von welchem Gleis fährt der Zug?", "opts": ["Gleis vier.", "Gleis sieben.", "Gleis elf."], "ans": 1, "exp": "Der Zug fährt von Gleis sieben."}, {"q": "Wie lange ist der Zug verspätet?", "opts": ["5 Minuten.", "10 Minuten.", "15 Minuten."], "ans": 2, "exp": "Ungefähr fünfzehn Minuten."}, {"q": "Wann kommt der Zug?", "opts": ["Um 11:05.", "Um 11:20.", "Um 11:50."], "ans": 1, "exp": "Er kommt um 11:20 Uhr."}]}, {"title": "At the pharmacy", "context": "A customer asks for medicine.", "lines": [{"speaker": "Kundin", "text": "Guten Tag. Haben Sie etwas gegen Kopfschmerzen?"}, {"speaker": "Apotheker", "text": "Ja. Haben Sie auch Fieber?"}, {"speaker": "Kundin", "text": "Nein, nur Kopfschmerzen. Ich bin sehr müde."}, {"speaker": "Apotheker", "text": "Nehmen Sie diese Tabletten nach dem Essen. Trinken Sie viel Wasser."}, {"speaker": "Kundin", "text": "Danke. Wie viel kosten sie?"}, {"speaker": "Apotheker", "text": "Fünf Euro achtzig."}], "questions": [{"q": "Was hat die Kundin?", "opts": ["Bauchschmerzen.", "Kopfschmerzen.", "Zahnschmerzen."], "ans": 1, "exp": "Sie fragt nach etwas gegen Kopfschmerzen."}, {"q": "Wann soll sie die Tabletten nehmen?", "opts": ["Vor dem Essen.", "Nach dem Essen.", "Vor dem Schlafen."], "ans": 1, "exp": "Der Apotheker sagt: nach dem Essen."}, {"q": "Wie viel kosten die Tabletten?", "opts": ["5,80 Euro.", "8,50 Euro.", "5,08 Euro."], "ans": 0, "exp": "Sie kosten fünf Euro achtzig."}]}, {"title": "Course change", "context": "A learner calls a language school.", "lines": [{"speaker": "Mitarbeiterin", "text": "Sprachschule Morgenstern, guten Tag."}, {"speaker": "Lernender", "text": "Guten Tag. Ich bin im A2-Kurs am Dienstag. Kann ich in den Mittwochskurs wechseln?"}, {"speaker": "Mitarbeiterin", "text": "Ja, der Kurs beginnt um 18 Uhr in Raum 12."}, {"speaker": "Lernender", "text": "Muss ich etwas mitbringen?"}, {"speaker": "Mitarbeiterin", "text": "Bitte bringen Sie Ihr Kursbuch und den Anmeldezettel mit."}], "questions": [{"q": "In welchem Kurs ist der Lernende jetzt?", "opts": ["Am Montag.", "Am Dienstag.", "Am Mittwoch."], "ans": 1, "exp": "Er sagt: im A2-Kurs am Dienstag."}, {"q": "Wann beginnt der neue Kurs?", "opts": ["Um 16 Uhr.", "Um 17 Uhr.", "Um 18 Uhr."], "ans": 2, "exp": "Der Kurs beginnt um 18 Uhr."}, {"q": "Was soll er mitbringen?", "opts": ["Nur einen Stift.", "Kursbuch und Anmeldezettel.", "Seinen Pass."], "ans": 1, "exp": "Die Mitarbeiterin nennt Kursbuch und Anmeldezettel."}]}, {"title": "Parcel delivery", "context": "A neighbour leaves a message about a parcel.", "lines": [{"speaker": "Mia", "text": "Hallo Tom, der Paketbote war heute Vormittag hier."}, {"speaker": "Tom", "text": "Oh, und wo ist mein Paket jetzt?"}, {"speaker": "Mia", "text": "Ich habe es für dich angenommen. Es steht bei mir im Flur."}, {"speaker": "Tom", "text": "Danke! Kann ich es heute Abend abholen?"}, {"speaker": "Mia", "text": "Ja, ich bin ab halb sieben zu Hause."}], "questions": [{"q": "Wann kam der Paketbote?", "opts": ["Am Vormittag.", "Am Nachmittag.", "Am Abend."], "ans": 0, "exp": "Mia sagt: heute Vormittag."}, {"q": "Wo ist das Paket?", "opts": ["Bei der Post.", "Im Hausflur.", "Bei Tom im Büro."], "ans": 1, "exp": "Es steht bei Mia im Flur."}, {"q": "Wann kann Tom es abholen?", "opts": ["Ab 17:30.", "Ab 18:30.", "Ab 19:30."], "ans": 1, "exp": "Halb sieben bedeutet 18:30 Uhr."}]}, {"title": "Weather and picnic", "context": "Friends change their weekend plan.", "lines": [{"speaker": "A", "text": "Wollen wir am Sonntag im Park grillen?"}, {"speaker": "B", "text": "Im Wetterbericht steht, dass es am Nachmittag regnet."}, {"speaker": "A", "text": "Dann treffen wir uns lieber bei mir zu Hause."}, {"speaker": "B", "text": "Gute Idee. Soll ich Salat mitbringen?"}, {"speaker": "A", "text": "Ja, bitte. Ich mache Nudeln und kaufe Getränke."}], "questions": [{"q": "Was machen die Freunde zuerst?", "opts": ["Im Park grillen.", "Ins Kino gehen.", "Im Café frühstücken."], "ans": 0, "exp": "Sie planen zuerst ein Grillen im Park."}, {"q": "Warum ändern sie den Plan?", "opts": ["Es wird kalt.", "Es regnet am Nachmittag.", "Der Park ist geschlossen."], "ans": 1, "exp": "Der Wetterbericht sagt Regen voraus."}, {"q": "Was bringt B mit?", "opts": ["Getränke.", "Nudeln.", "Salat."], "ans": 2, "exp": "B fragt, ob er Salat mitbringen soll."}]}, {"title": "Cafe order", "context": "A customer orders lunch.", "lines": [{"speaker": "Kellnerin", "text": "Was möchten Sie bestellen?"}, {"speaker": "Gast", "text": "Eine Tomatensuppe und ein Käsebrot, bitte."}, {"speaker": "Kellnerin", "text": "Möchten Sie auch etwas trinken?"}, {"speaker": "Gast", "text": "Einen Apfelsaft, aber ohne Eis."}, {"speaker": "Kellnerin", "text": "Gern. Das macht zusammen neun Euro fünfzig."}], "questions": [{"q": "Was isst der Gast?", "opts": ["Salat und Kuchen.", "Suppe und Käsebrot.", "Fisch und Reis."], "ans": 1, "exp": "Er bestellt Tomatensuppe und Käsebrot."}, {"q": "Was trinkt er?", "opts": ["Orangensaft mit Eis.", "Wasser.", "Apfelsaft ohne Eis."], "ans": 2, "exp": "Er möchte Apfelsaft ohne Eis."}, {"q": "Wie viel kostet alles?", "opts": ["8,50 Euro.", "9,50 Euro.", "10,50 Euro."], "ans": 1, "exp": "Zusammen kostet es neun Euro fünfzig."}]}, {"title": "Flat viewing", "context": "A renter asks about an apartment.", "lines": [{"speaker": "Interessent", "text": "Ist die Wohnung noch frei?"}, {"speaker": "Vermieterin", "text": "Ja. Sie hat zwei Zimmer und einen Balkon."}, {"speaker": "Interessent", "text": "Wie hoch ist die Miete?"}, {"speaker": "Vermieterin", "text": "720 Euro warm. Strom ist nicht dabei."}, {"speaker": "Interessent", "text": "Wann kann ich die Wohnung besichtigen?"}, {"speaker": "Vermieterin", "text": "Am Donnerstag um 17 Uhr."}], "questions": [{"q": "Wie viele Zimmer hat die Wohnung?", "opts": ["Ein Zimmer.", "Zwei Zimmer.", "Drei Zimmer."], "ans": 1, "exp": "Sie hat zwei Zimmer."}, {"q": "Was kostet die Warmmiete?", "opts": ["620 Euro.", "720 Euro.", "820 Euro."], "ans": 1, "exp": "Die Vermieterin nennt 720 Euro warm."}, {"q": "Wann ist die Besichtigung?", "opts": ["Am Dienstag.", "Am Mittwoch.", "Am Donnerstag."], "ans": 2, "exp": "Die Besichtigung ist am Donnerstag um 17 Uhr."}]}, {"title": "Work meeting", "context": "A colleague leaves a voicemail.", "lines": [{"speaker": "Paul", "text": "Hallo Nina, hier ist Paul aus dem Büro."}, {"speaker": "Paul", "text": "Unsere Besprechung ist nicht um zehn, sondern um halb elf."}, {"speaker": "Paul", "text": "Wir treffen uns im kleinen Konferenzraum im zweiten Stock."}, {"speaker": "Paul", "text": "Bitte bring die neuen Unterlagen für das Kundenprojekt mit."}, {"speaker": "Paul", "text": "Ruf mich kurz zurück, wenn du die Nachricht bekommen hast."}], "questions": [{"q": "Wann beginnt die Besprechung?", "opts": ["Um 10:00.", "Um 10:30.", "Um 11:30."], "ans": 1, "exp": "Halb elf ist 10:30 Uhr."}, {"q": "Wo treffen sie sich?", "opts": ["Im kleinen Konferenzraum.", "In der Kantine.", "Im Büro im Erdgeschoss."], "ans": 0, "exp": "Paul nennt den kleinen Konferenzraum."}, {"q": "Was soll Nina mitbringen?", "opts": ["Einen Laptop.", "Unterlagen für das Kundenprojekt.", "Einen Vertrag."], "ans": 1, "exp": "Er bittet um die neuen Unterlagen."}]}, {"title": "Hotel check-in", "context": "A guest checks into a hotel.", "lines": [{"speaker": "Rezeption", "text": "Guten Abend. Haben Sie eine Reservierung?"}, {"speaker": "Gast", "text": "Ja, auf den Namen Kumar. Ein Einzelzimmer für zwei Nächte."}, {"speaker": "Rezeption", "text": "Richtig. Frühstück gibt es ab sieben Uhr."}, {"speaker": "Gast", "text": "Danke. Wo ist mein Zimmer?"}, {"speaker": "Rezeption", "text": "Im dritten Stock. Der Aufzug ist gleich links."}], "questions": [{"q": "Auf welchen Namen ist die Buchung?", "opts": ["Kumar.", "Keller.", "Kuhn."], "ans": 0, "exp": "Die Reservierung ist auf den Namen Kumar."}, {"q": "Wie lange bleibt der Gast?", "opts": ["Eine Nacht.", "Zwei Nächte.", "Drei Nächte."], "ans": 1, "exp": "Er hat ein Zimmer für zwei Nächte."}, {"q": "Wo ist das Zimmer?", "opts": ["Im zweiten Stock.", "Im dritten Stock.", "Im vierten Stock."], "ans": 1, "exp": "Das Zimmer ist im dritten Stock."}]}, {"title": "Family visit", "context": "A person calls to arrange a visit.", "lines": [{"speaker": "A", "text": "Hallo Oma, können wir dich am Sonntag besuchen?"}, {"speaker": "B", "text": "Ja, sehr gern. Kommt ihr zum Mittagessen?"}, {"speaker": "A", "text": "Wir kommen erst um drei Uhr. Wir fahren vorher noch zu Onkel Peter."}, {"speaker": "B", "text": "Kein Problem. Ich mache Kaffee und Kuchen."}, {"speaker": "A", "text": "Soll ich etwas mitbringen?"}, {"speaker": "B", "text": "Bring bitte die Fotos von eurem Urlaub mit."}], "questions": [{"q": "Wann kommt die Familie?", "opts": ["Am Samstag.", "Am Sonntag um 15 Uhr.", "Am Sonntag um 12 Uhr."], "ans": 1, "exp": "Sie kommen am Sonntag um drei Uhr."}, {"q": "Wen besuchen sie vorher?", "opts": ["Eine Tante.", "Onkel Peter.", "Einen Freund."], "ans": 1, "exp": "Sie fahren vorher zu Onkel Peter."}, {"q": "Was sollen sie mitbringen?", "opts": ["Blumen.", "Kuchen.", "Urlaubsfotos."], "ans": 2, "exp": "Die Oma bittet um die Urlaubsfotos."}]}];
 
     const MOCK_EXAMS = [
   {
@@ -6656,6 +6704,13 @@
     }
 
     let state = loadState();
+    const THEME_KEY = "german_a2_theme_v1";
+    function applyTheme(dark) {
+      document.body.classList.toggle("dark-mode", dark);
+      const b = document.getElementById("theme-toggle-btn");
+      if (b) { b.textContent = dark ? "☀️ Light" : "🌙 Dark"; b.setAttribute("aria-pressed", String(dark)); }
+      try { localStorage.setItem(THEME_KEY, dark ? "dark" : "light"); } catch (_) {}
+    }
     let audioRate = 1.0;
     let isPlayingDialogue = false;
     let mediaRecorder = null;
@@ -6831,6 +6886,29 @@
     // =========================================================================
     // RENDER DASHBOARD VIEW
     // =========================================================================
+    let vocabPage = 0;
+    const VOCAB_PAGE_SIZE = 90;
+    function renderCoverage() {
+      const main=document.getElementById("main-content");
+      const base=CHAPTERS.flatMap(ch=>ch.vocab.map(v=>({category:ch.title,de:v.de,en:v.en,ex:v.ex,key:`c${ch.id}_${v.de}`})));
+      const all=[...new Map([...base,...A2_VOCAB_EXTRA.map((v,i)=>({...v,key:`x${i}`}))].map(v=>[v.de.normalize("NFC").toLocaleLowerCase("de-DE"),v])).values()];
+      const known=state.vocabKnown||[], grammarDone=state.grammarCoverage||{};
+      const query=(document.getElementById("vocab-search")?.value||"").trim().toLocaleLowerCase("de-DE"), category=document.getElementById("vocab-category")?.value||"all";
+      const filtered=all.filter(v=>(!query||`${v.de} ${v.en} ${v.category} ${v.ex||""}`.toLocaleLowerCase("de-DE").includes(query))&&(category==="all"||category===v.category));
+      const shown=filtered.slice(0,(vocabPage+1)*VOCAB_PAGE_SIZE);
+      main.innerHTML=`<div class="fade-in space-y-6">
+        <div class="bg-slate-900 text-white rounded-2xl p-6"><span class="text-xs font-bold uppercase tracking-wider text-amber-400">A2 course map</span><h2 class="text-2xl font-extrabold mt-1">Syllabus + vocabulary</h2><p class="text-sm text-slate-300 mt-2">A broad everyday A2 course and telc Deutsch A2 practice. There is no single universal exhaustive A2 word list; this independently assembled vocabulary core is extensive, but cannot promise every word used by every course or exam.</p><div class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"><div class="rounded-lg bg-white/10 p-3"><b>${all.length}</b><br>searchable terms</div><div class="rounded-lg bg-white/10 p-3"><b>${CHAPTERS.length}</b><br>topic lessons</div><div class="rounded-lg bg-white/10 p-3"><b>${A2_GRAMMAR_MAP.length}</b><br>grammar points</div><div class="rounded-lg bg-white/10 p-3"><b>${known.length}/${all.length}</b><br>terms marked known</div></div></div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6"><h3 class="text-lg font-bold text-slate-900">Grammar coverage checklist</h3><p class="text-xs text-slate-500 mt-1">Examples and practice notes help you review each high-frequency A2 pattern. Check it off after you can use it yourself.</p><div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 mt-4">${A2_GRAMMAR_MAP.map((g,i)=>`<label class="rounded-xl border border-slate-200 bg-slate-50 p-3 flex gap-3 cursor-pointer"><input type="checkbox" data-grammar-check="${i}" ${grammarDone[i]?"checked":""} class="mt-1 accent-slate-900"><span><b class="text-sm text-slate-900">${i+1}. ${escHtml(g.topic)}</b><span class="block text-xs text-slate-700 mt-1">${escHtml(g.example)}</span><span class="block text-[11px] text-slate-500 mt-1">${escHtml(g.practice)}</span></span></label>`).join("")}</div></div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6"><div class="flex flex-wrap items-end justify-between gap-3"><div><h3 class="text-lg font-bold text-slate-900">Searchable A2 vocabulary</h3><p class="text-xs text-slate-500 mt-1">Original chapter words plus an expanded everyday core. Mark words you can recognize and use; progress saves in this browser.</p></div><span class="text-xs font-bold text-slate-600">${known.length} known • ${filtered.length} results</span></div><div class="grid grid-cols-1 sm:grid-cols-[1fr_18rem] gap-2 mt-4"><input id="vocab-search" type="search" value="${escHtml(document.getElementById("vocab-search")?.value||"")}" placeholder="Search German or English…" class="rounded-xl border border-slate-200 p-3 text-sm"><select id="vocab-category" class="rounded-xl border border-slate-200 p-3 text-sm"><option value="all">All topics</option>${[...new Set(all.map(v=>v.category))].map(c=>`<option value="${escHtml(c)}" ${category===c?"selected":""}>${escHtml(c)}</option>`).join("")}</select></div><div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2 mt-4">${shown.map(v=>`<div class="rounded-xl border border-slate-200 p-3 flex items-start justify-between gap-2"><div><div class="text-sm font-bold text-slate-900">${escHtml(v.de)}</div><div class="text-xs text-slate-600 mt-0.5">${escHtml(v.en)}</div>${v.ex?`<div class="text-[11px] text-slate-500 mt-1">${escHtml(v.ex)}</div>`:`<div class="text-[10px] text-slate-400 mt-1">${escHtml(v.category)}</div>`}</div><button type="button" data-vocab-key="${escHtml(v.key)}" class="shrink-0 px-2 py-1 rounded-lg text-[10px] font-bold ${known.includes(v.key)?"bg-emerald-600 text-white":"bg-slate-100 text-slate-600"}">${known.includes(v.key)?"Known ✓":"Mark known"}</button></div>`).join("")}</div>${shown.length<filtered.length?`<button id="vocab-more-btn" type="button" class="mt-4 px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-bold">Show next ${Math.min(VOCAB_PAGE_SIZE,filtered.length-shown.length)} terms</button>`:`<p class="text-xs text-slate-500 mt-4">Showing all ${filtered.length} matching terms.</p>`}</div>
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5"><h3 class="font-bold text-slate-900">Coverage notes</h3><p class="text-sm text-slate-700 mt-1">The adult telc A2 exam covers listening (3 parts, about 20 min), reading (3 parts) and writing (2 parts) within a 50-minute Lesen/Schreiben block, plus 3 speaking parts (about 15 min, usually in pairs without preparation). This app's tests are original practice material, not official telc test sets. Writing and speaking self-scores remain estimates.</p></div>
+      </div>`;
+      document.getElementById("vocab-search").addEventListener("input",()=>{vocabPage=0;const q=document.getElementById("vocab-search").value;renderCoverage();const el=document.getElementById("vocab-search");el.focus();el.setSelectionRange(q.length,q.length);});
+      document.getElementById("vocab-category").addEventListener("change",()=>{vocabPage=0;renderCoverage();});
+      const more=document.getElementById("vocab-more-btn");if(more)more.addEventListener("click",()=>{vocabPage++;renderCoverage();});
+      main.querySelectorAll("[data-vocab-key]").forEach(b=>b.addEventListener("click",()=>{state.vocabKnown=state.vocabKnown||[];const k=b.getAttribute("data-vocab-key");state.vocabKnown=state.vocabKnown.includes(k)?state.vocabKnown.filter(x=>x!==k):[...state.vocabKnown,k];saveState();renderCoverage();}));
+      main.querySelectorAll("[data-grammar-check]").forEach(b=>b.addEventListener("change",()=>{state.grammarCoverage=state.grammarCoverage||{};state.grammarCoverage[b.getAttribute("data-grammar-check")]=b.checked;saveState();}));
+    }
+
     function renderDashboard() {
       const stats = getTotalStats();
       const main = document.getElementById("main-content");
@@ -6840,11 +6918,11 @@
           <div class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-sm relative overflow-hidden">
             <div class="max-w-3xl relative z-10">
               <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-semibold mb-3">
-                CEFR A2 • Goethe-Zertifikat A2 Blueprint
+                CEFR A2 • telc Deutsch A2 • General German
               </span>
               <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Master the Complete German A2 Syllabus</h2>
               <p class="text-slate-300 text-sm sm:text-base mt-2 leading-relaxed">
-                Work through all 12 structured chapters (synced 1-to-1 with Netzwerk neu A2)—each with Grammar &amp; Vocabulary, Reading (Lesen), Listening (Hören), Writing (Schreiben), and Speaking (Sprechen)—to pass the Goethe A2 exam with confidence.
+                Work through all 12 structured chapters (covering a broad set of A2 everyday topics)—each with Grammar &amp; Vocabulary, Reading (Lesen), Listening (Hören), Writing (Schreiben), and Speaking (Sprechen)—to build everyday A2 German and prepare for the telc Deutsch A2 exam.
               </p>
               <div class="mt-5 flex flex-wrap gap-3">
                 <button id="dash-continue-btn" type="button" class="px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-bold text-sm hover:bg-amber-300 transition flex items-center gap-2">
@@ -6852,8 +6930,9 @@
                   <i data-lucide="arrow-right" class="w-4 h-4"></i>
                 </button>
                 <button id="dash-exam-btn" type="button" class="px-4 py-2.5 rounded-xl bg-white/10 text-white font-semibold text-sm hover:bg-white/20 transition">
-                  Take 10 Mock Exams
+                  Take a telc Practice Set
                 </button>
+                <button id="dash-coverage-btn" type="button" class="px-4 py-2.5 rounded-xl bg-white/10 text-white font-semibold text-sm hover:bg-white/20 transition">A2 syllabus + vocabulary</button>
               </div>
             </div>
           </div>
@@ -6880,37 +6959,37 @@
             `).join("")}
           </div>
 
-          <!-- Goethe A2 Exam Format Guide -->
+          <!-- telc A2 Exam Format Guide -->
           <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
               <div>
-                <h3 class="text-base font-bold text-slate-900">Goethe-Zertifikat A2 Exam Structure &amp; Passing Rules</h3>
-                <p class="text-xs text-slate-500 mt-0.5">100 points total (25 per section). Pass requires &ge;60 total (&ge;45 written + &ge;15 speaking).</p>
+                <h3 class="text-base font-bold text-slate-900">telc Deutsch A2 Exam Structure &amp; Passing Rules</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Four skills are assessed. This app uses independent practice tasks; use the current telc sample test for the official answer formats and rating criteria.</p>
               </div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
               <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-                <div class="font-bold text-slate-900">1. Lesen (30 min)</div>
-                <p class="text-xs text-slate-600 mt-1">4 parts, 20 items, 25 pts. Articles, info boards, emails &amp; matching ads.</p>
+                <div class="font-bold text-slate-900">Lesen + Schreiben (50 min)</div>
+                <p class="text-xs text-slate-600 mt-1">Lesen has 3 parts. Practise short notices, messages, forms, and everyday texts.</p>
               </div>
               <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-                <div class="font-bold text-slate-900">2. Hören (~30 min)</div>
-                <p class="text-xs text-slate-600 mt-1">4 parts, 20 items, 25 pts. Announcements, conversations &amp; radio interviews.</p>
+                <div class="font-bold text-slate-900">Hören (~20 min)</div>
+                <p class="text-xs text-slate-600 mt-1">3 parts: short announcements, radio information, and a conversation. About 20 minutes.</p>
               </div>
               <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-                <div class="font-bold text-slate-900">3. Schreiben (30 min)</div>
-                <p class="text-xs text-slate-600 mt-1">2 tasks, 25 pts. Short SMS (20–30 words) &amp; formal/semi-formal email (30–40 words).</p>
+                <div class="font-bold text-slate-900">Schreiben (within the 50 min)</div>
+                <p class="text-xs text-slate-600 mt-1">2 tasks: complete a form and write a short message/letter responding to prompts.</p>
               </div>
               <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-                <div class="font-bold text-slate-900">4. Sprechen (~15 min)</div>
-                <p class="text-xs text-slate-600 mt-1">3 parts in pairs, 25 pts. Ask/answer Qs, personal monologue &amp; joint planning.</p>
+                <div class="font-bold text-slate-900">Sprechen (~15 min)</div>
+                <p class="text-xs text-slate-600 mt-1">3 parts: introduce yourself, everyday conversation, and negotiate/plan with a partner.</p>
               </div>
             </div>
           </div>
 
-          <!-- 10-Chapter Grid -->
+          <!-- 12-Chapter Grid -->
           <div>
-            <h3 class="text-lg font-bold text-slate-900 mb-3">All 12 Chapters (Netzwerk neu A2 Sync)</h3>
+            <h3 class="text-lg font-bold text-slate-900 mb-3">All 12 A2 Chapters</h3>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               ${CHAPTERS.map(ch => {
                 const { done, total, c } = getChapterCompletion(ch.id);
@@ -6956,11 +7035,8 @@
         saveState();
         renderAll();
       });
-      document.getElementById("dash-exam-btn").addEventListener("click", () => {
-        state.activeView = "exam";
-        saveState();
-        renderAll();
-      });
+      document.getElementById("dash-exam-btn").addEventListener("click", () => { state.activeView="exam"; saveState(); renderAll(); });
+      document.getElementById("dash-coverage-btn").addEventListener("click", () => { state.activeView="coverage"; vocabPage=0; saveState(); renderAll(); });
       main.querySelectorAll("[data-open-chapter]").forEach(btn => {
         btn.addEventListener("click", () => {
           state.activeView = "chapter";
@@ -7253,13 +7329,14 @@
     function renderListeningTab(ch, container) {
       const done = Boolean((state.completed[ch.id] || {}).listening);
       const l = ch.listening;
+      const extra = A2_LISTENING_EXTRA[ch.id - 1];
       container.innerHTML = `
         <div class="space-y-6">
           <!-- Audio Player Card -->
           <div class="bg-slate-900 text-white rounded-2xl p-5 sm:p-6">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-sky-300">${escHtml(l.type)}</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-sky-300">${escHtml(l.type)} • telc-style practice</span>
                 <h3 class="text-lg font-bold mt-1">${escHtml(l.title)}</h3>
               </div>
               <button id="toggle-listening-done" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold ${done ? "bg-emerald-500 text-white" : "bg-white/10 text-white hover:bg-white/20"}">
@@ -7278,7 +7355,7 @@
               <button id="toggle-transcript-btn" type="button" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold">
                 Show / Hide Transcript
               </button>
-              <span id="audio-status" class="text-xs text-slate-300 ml-auto">Ready</span>
+              <span id="audio-status" class="text-xs text-slate-300 ml-auto">Browser text-to-speech (synthetic voice)</span>
             </div>
 
             <div id="listening-transcript" class="hidden mt-4 p-4 rounded-xl bg-slate-800/80 border border-slate-700 space-y-2 text-sm">
@@ -7290,7 +7367,8 @@
 
           <!-- Listening Questions -->
           <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4">
-            <h4 class="text-base font-bold text-slate-900">Hörverständnis (6 Full-Length Questions)</h4>
+            <h4 class="text-base font-bold text-slate-900">Listening drill • 6 questions</h4>
+            <p class="text-xs text-slate-500">Try 1: listen without the transcript. Try 2: replay at 0.85× and take notes. Then check answers. These are synthetic voices, not official telc recordings.</p>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               ${[...l.questions, ...(CHAPTER_DEEP[ch.id]?.extraHorenQs || [])].map((q, qi) => {
                 const key = `l_${ch.id}_${qi}`;
@@ -7314,8 +7392,18 @@
               }).join("")}
             </div>
           </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2"><div><span class="text-xs font-bold uppercase tracking-wider text-sky-700">Extra Hören • ${escHtml(extra.context)}</span><h4 class="text-base font-bold text-slate-900 mt-1">${escHtml(extra.title)}</h4><p class="text-xs text-slate-500 mt-1">Listen first without reading. Replay, take short notes, then answer the questions.</p></div><div class="flex gap-2"><button id="extra-listen-play" type="button" class="px-3 py-2 rounded-lg bg-sky-500 text-slate-950 text-xs font-bold">Play dialogue</button><button id="extra-listen-transcript-toggle" type="button" class="px-3 py-2 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">Transcript</button></div></div>
+            <div id="extra-listen-status" class="text-xs text-slate-500">Synthetic browser voice • ${extra.lines.length} lines</div>
+            <div id="extra-listen-transcript" class="hidden rounded-xl bg-slate-900 text-slate-100 p-4 space-y-1 text-sm">${extra.lines.map(line=>`<p><b class="text-amber-300">${escHtml(line.speaker)}:</b> ${escHtml(line.text)}</p>`).join("")}</div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">${extra.questions.map((q,qi)=>{const key=`lx_${ch.id}_${qi}`,chosen=state.quizAnswers[key];return `<div class="rounded-xl border border-slate-200 bg-slate-50 p-3"><p class="text-xs font-bold text-slate-900 mb-2">${qi+1}. ${escHtml(q.q)}</p><div class="space-y-1">${q.opts.map((opt,oi)=>{let cls="bg-white border-slate-200 text-slate-700";if(chosen!==undefined){if(oi===q.ans)cls="bg-emerald-600 border-emerald-600 text-white";else if(oi===chosen)cls="bg-rose-600 border-rose-600 text-white";}return `<button type="button" data-extra-lquiz="${key}" data-opt="${oi}" class="w-full text-left px-2.5 py-2 rounded-lg border text-xs ${cls}">${escHtml(opt)}</button>`;}).join("")}</div>${chosen!==undefined?`<p class="mt-2 text-[11px] ${chosen===q.ans?"text-emerald-700":"text-rose-700"}">${escHtml(q.exp)}</p>`:""}</div>`;}).join("")}</div>
+          </div>
         </div>
       `;
+
+      document.getElementById("extra-listen-play").addEventListener("click",()=>playDialogueLines(extra.lines,null,"extra-listen-status"));
+      document.getElementById("extra-listen-transcript-toggle").addEventListener("click",()=>document.getElementById("extra-listen-transcript").classList.toggle("hidden"));
+      container.querySelectorAll("[data-extra-lquiz]").forEach(btn=>btn.addEventListener("click",()=>{const key=btn.getAttribute("data-extra-lquiz");state.quizAnswers[key]=Number(btn.getAttribute("data-opt"));saveState();renderAll();}));
 
       document.getElementById("play-audio-btn").addEventListener("click", () => playDialogueLines([...l.lines, ...(CHAPTER_DEEP[ch.id]?.extraLines || [])], "play-audio-btn", "audio-status"));
       document.getElementById("speed-toggle-btn").addEventListener("click", () => {
@@ -7478,7 +7566,8 @@
                   ${done ? "✓ Completed" : "Mark Complete"}
                 </button>
               </div>
-              <p class="text-sm text-slate-700 mt-2">${escHtml(sp.task)}</p>
+              <p class="text-sm text-slate-700 mt-2">telc speaking has 3 parts: introduce yourself, have an everyday conversation, then make a plan or negotiate with your partner. Practise aloud; the sample response is a model, not the only correct answer.</p>
+              <p class="text-xs text-slate-500 mt-2">Today's topic: ${escHtml(sp.task)}</p>
               <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 ${sp.cards.map(card => `
                   <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-slate-900">
@@ -7510,7 +7599,7 @@
             <!-- Voice Recorder / Speaking Timer -->
             <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6">
               <h4 class="text-base font-bold text-slate-900 mb-1">Speaking Practice Studio</h4>
-              <p class="text-xs text-slate-500 mb-4">Record your voice to self-review, or use the practice timer if your microphone is unavailable.</p>
+              <p class="text-xs text-slate-500 mb-4">Do each round with a partner when possible. Record yourself, then check: Did I answer the prompt, ask a follow-up, react politely, and agree on a plan? The app cannot grade pronunciation or interaction.</p>
 
               <div class="flex flex-wrap items-center gap-3">
                 <button id="rec-start-btn" type="button" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold flex items-center gap-2 transition">
@@ -7528,6 +7617,10 @@
               </div>
             </div>
 
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4">
+              <div><h4 class="text-base font-bold text-slate-900">Extra telc pair practice • Part 2 + Part 3</h4><p class="text-xs text-slate-500">Read the situation, hide the sample, and try both roles. Then replay it and compare how you ask, react, suggest, and agree.</p></div>
+              <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">${[0,1].map(roundIdx => { const round=TELC_SPEAKING_ROUNDS[(ch.id-1)%TELC_SPEAKING_ROUNDS.length]; const isPlan=roundIdx===1; const lines=isPlan?round.planLines:round.chat; return `<div class="rounded-xl bg-slate-50 border border-slate-200 p-4"><div class="flex items-center justify-between gap-2"><h5 class="text-sm font-bold text-slate-900">${isPlan?"Part 3 • "+escHtml(round.plan):"Part 2 • Everyday conversation: "+escHtml(round.topic)}</h5><button type="button" data-speak-round="${roundIdx}" class="shrink-0 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold">Play dialogue</button></div><ul class="mt-2 list-disc pl-5 text-xs text-slate-600">${(isPlan?round.cues:["answer in 1–2 sentences","ask a follow-up question","react to your partner"]).map(c=>`<li>${escHtml(c)}</li>`).join("")}</ul><details class="mt-3 text-xs"><summary class="cursor-pointer font-bold text-sky-700">Show sample partner dialogue</summary><div class="mt-2 space-y-1">${lines.map(line=>`<p><strong>${escHtml(line.slice(0,1))}:</strong> ${escHtml(line.slice(3))}</p>`).join("")}</div></details></div>`; }).join("")}</div>
+            </div>
             <!-- Deep Speaking: Full Monologue & Partner Dialogue -->
             ${CHAPTER_DEEP[ch.id]?.speakingDeep ? `
               <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-3">
@@ -7541,7 +7634,7 @@
 
                 <div class="pt-2">
                   <div class="flex items-center justify-between mb-2">
-                    <h5 class="text-xs font-bold uppercase text-slate-500">Full Partner Dialogue (Teil 3 Simulation)</h5>
+                    <h5 class="text-xs font-bold uppercase text-slate-500">Partner role-play: everyday conversation / planning</h5>
                     <button type="button" id="speak-teil3-btn" class="text-xs font-semibold text-sky-700 hover:underline flex items-center gap-1">
                       <i data-lucide="play" class="w-3.5 h-3.5"></i> Play Dialogue
                     </button>
@@ -7555,7 +7648,7 @@
             <!-- Sample Answer -->
             <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6">
               <div class="flex items-center justify-between mb-2">
-                <h4 class="text-sm font-bold text-slate-900">Sample A2 Response</h4>
+                <h4 class="text-sm font-bold text-slate-900">Part 1: introduce yourself • sample A2 response</h4>
                 <button id="speak-sample-btn" type="button" class="text-xs font-semibold text-slate-700 hover:text-slate-950 flex items-center gap-1">
                   <i data-lucide="volume-2" class="w-4 h-4"></i> Listen
                 </button>
@@ -7568,6 +7661,10 @@
 
       document.getElementById("toggle-speaking-done").addEventListener("click", () => toggleModuleComplete(ch.id, "speaking"));
       document.getElementById("speak-sample-btn").addEventListener("click", () => speakGerman(sp.sampleAnswer));
+      container.querySelectorAll("[data-speak-round]").forEach(btn => btn.addEventListener("click", () => {
+        const roundIdx=Number(btn.getAttribute("data-speak-round")); const round=TELC_SPEAKING_ROUNDS[(ch.id-1)%TELC_SPEAKING_ROUNDS.length];
+        playDialogueLines((roundIdx===0?round.chat:round.planLines).map(line=>({speaker:line.slice(0,1),text:line.slice(3)})),null,"rec-status");
+      }));
       const t2Btn = document.getElementById("speak-teil2-btn");
       if (t2Btn && CHAPTER_DEEP[ch.id]?.speakingDeep) {
         t2Btn.addEventListener("click", () => speakGerman(CHAPTER_DEEP[ch.id].speakingDeep.teil2Model));
@@ -7642,7 +7739,7 @@
     // RENDER MOCK EXAM VIEW
     // =========================================================================
             let examTimerInterval = null;
-    let examSecondsLeft = 90 * 60;
+    let examSecondsLeft = 70 * 60;
 
     function getExamState(examId) {
       if (!state.examStates[examId]) {
@@ -7652,36 +7749,20 @@
     }
 
     function computeExamScore(examObj, ex) {
-      let lesenCorrect = 0;
-      let lesenTotal = 0;
-      examObj.lesenParts.forEach((p, pi) => {
-        p.items.forEach((item, ii) => {
-          lesenTotal++;
-          if (ex.lesen[`${pi}_${ii}`] === item.ans) lesenCorrect++;
-        });
-      });
-
-      let horenCorrect = 0;
-      let horenTotal = 0;
-      examObj.horenParts.forEach((p, pi) => {
-        p.items.forEach((item, ii) => {
-          horenTotal++;
-          if (ex.horen[`${pi}_${ii}`] === item.ans) horenCorrect++;
-        });
-      });
-
-      const wc1 = wordCount(ex.schreiben1 || "");
+      const lParts = examObj.lesenParts.slice(0, 3);
+      const hParts = examObj.horenParts.slice(0, 3);
+      let lesenCorrect = 0, lesenTotal = 0, horenCorrect = 0, horenTotal = 0;
+      lParts.forEach((p, pi) => p.items.forEach((item, ii) => { lesenTotal++; if (ex.lesen[`${pi}_${ii}`] === item.ans) lesenCorrect++; }));
+      hParts.forEach((p, pi) => p.items.forEach((item, ii) => { horenTotal++; if (ex.horen[`${pi}_${ii}`] === item.ans) horenCorrect++; }));
+      const formTask = TELC_FORM_TASKS[(examObj.id - 1) % TELC_FORM_TASKS.length];
+      const formCorrect = formTask.fields.filter((f, i) => normalizeAnswer(ex.formAnswers?.[i]) === normalizeAnswer(f.answer)).length;
       const wc2 = wordCount(ex.schreiben2 || "");
-      const s1Pts = wc1 >= 18 ? 10 : wc1 >= 10 ? 6 : wc1 > 0 ? 3 : 0;
-      const s2Pts = wc2 >= 28 ? 15 : wc2 >= 15 ? 9 : wc2 > 0 ? 4 : 0;
-      const schreibenPts = s1Pts + s2Pts;
-
-      const sprechenPts = ex.sprechenChecks.filter(Boolean).length * 8 + (ex.sprechenChecks.every(Boolean) ? 1 : 0);
-      const lesenPts = Math.round((lesenCorrect / lesenTotal) * 25);
-      const horenPts = Math.round((horenCorrect / horenTotal) * 25);
+      const lesenPts = lesenTotal ? Math.round(lesenCorrect / lesenTotal * 15) : 0;
+      const horenPts = horenTotal ? Math.round(horenCorrect / horenTotal * 15) : 0;
+      const schreibenPts = formCorrect + Math.max(0, Math.min(10, Number(ex.letterRating) || 0));
+      const sprechenPts = Math.max(0, Math.min(15, Number(ex.sprechenRating) || 0));
       const totalPts = lesenPts + horenPts + schreibenPts + sprechenPts;
-      const passed = totalPts >= 60 && (lesenPts + horenPts + schreibenPts) >= 45 && sprechenPts >= 15;
-      return { lesenPts, horenPts, schreibenPts, sprechenPts, totalPts, passed, wc1, wc2, lesenCorrect, horenCorrect };
+      return { lesenPts, horenPts, schreibenPts, sprechenPts, totalPts, passed: totalPts >= 36, wc2, lesenCorrect, lesenTotal, horenCorrect, horenTotal, formCorrect, formTotal: formTask.fields.length };
     }
 
     function renderMockExam() {
@@ -7691,244 +7772,69 @@
       const res = computeExamScore(currentExam, ex);
       const mins = String(Math.floor(examSecondsLeft / 60)).padStart(2, "0");
       const secs = String(examSecondsLeft % 60).padStart(2, "0");
-
+      const readingParts = currentExam.lesenParts.slice(0, 3);
+      const listeningParts = currentExam.horenParts.slice(0, 3);
+      const formTask = TELC_FORM_TASKS[(currentExam.id - 1) % TELC_FORM_TASKS.length];
+      const ratingOptions = (max, selected) => Array.from({length:max + 1}, (_, i) => `<option value="${i}" ${Number(selected || 0) === i ? "selected" : ""}>${i}</option>`).join("");
       main.innerHTML = `
         <div class="fade-in space-y-6">
           <div class="bg-slate-900 text-white rounded-2xl p-6">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-amber-400">10 Full-Length Goethe-Zertifikat A2 Exams</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-400">10 independent telc Deutsch A2 practice sets</span>
                 <h2 class="text-2xl font-extrabold mt-1">${escHtml(currentExam.title)}</h2>
-                <p class="text-xs sm:text-sm text-slate-300 mt-1">Official length: 20 Lesen + 20 Hören + 2 Schreiben tasks + 3 Sprechen parts (100 points, &ge;60 to pass).</p>
+                <p class="text-xs sm:text-sm text-slate-300 mt-1">Practice layout: 3 reading parts, 3 listening parts, form + short letter, and the 3 telc speaking tasks. Original study material; not an official telc test.</p>
               </div>
               <div class="bg-slate-800 border border-slate-700 rounded-xl px-4 py-2.5 flex items-center gap-3">
-                <div>
-                  <div class="text-[10px] uppercase text-slate-400 font-bold">90-Min Exam Timer</div>
-                  <div id="exam-timer-display" class="text-lg font-extrabold text-amber-400 tabular-nums">${mins}:${secs}</div>
-                </div>
-                <button id="exam-timer-toggle" type="button" class="px-2.5 py-1.5 rounded-lg bg-amber-400 text-slate-950 text-xs font-bold">
-                  ${examTimerInterval ? "Pause" : "Start"}
-                </button>
+                <div><div class="text-[10px] uppercase text-slate-400 font-bold">70-minute practice timer</div><div id="exam-timer-display" class="text-lg font-extrabold text-amber-400 tabular-nums">${mins}:${secs}</div></div>
+                <button id="exam-timer-toggle" type="button" class="px-2.5 py-1.5 rounded-lg bg-amber-400 text-slate-950 text-xs font-bold">${examTimerInterval ? "Pause" : "Start"}</button>
               </div>
             </div>
-
-            <!-- 10 Mock Test Selector -->
+            <div class="mt-3 text-xs text-slate-300">Official telc format: Hören ~20 min; Lesen + Schreiben 50 min; Sprechen ~15 min, usually in pairs and without preparation time. This 70-minute timer covers the task work only.</div>
             <div class="mt-4 grid grid-cols-2 sm:grid-cols-5 gap-2">
-              ${MOCK_EXAMS.map(m => {
-                const ms = getExamState(m.id);
-                const mRes = computeExamScore(m, ms);
-                const active = m.id === currentExam.id;
-                return `
-                  <button type="button" data-select-exam="${m.id}" class="p-2.5 rounded-xl border text-left transition ${
-                    active
-                      ? "bg-amber-400 text-slate-950 border-amber-300 font-bold"
-                      : "bg-slate-800/80 text-slate-200 border-slate-700 hover:bg-slate-800"
-                  }">
-                    <div class="text-xs font-bold">Mock Test ${m.id}</div>
-                    <div class="text-[11px] ${active ? "text-slate-900" : "text-slate-400"}">
-                      ${ms.submitted ? `${mRes.totalPts}/100 ${mRes.passed ? "✓" : "✗"}` : "20L • 20H • 2W • 3S"}
-                    </div>
-                  </button>
-                `;
-              }).join("")}
+              ${MOCK_EXAMS.map(m => { const ms = getExamState(m.id); const mr = computeExamScore(m, ms); const active = m.id === currentExam.id; return `<button type="button" data-select-exam="${m.id}" class="p-2.5 rounded-xl border text-left transition ${active ? "bg-amber-400 text-slate-950 border-amber-300 font-bold" : "bg-slate-800/80 text-slate-200 border-slate-700 hover:bg-slate-800"}"><div class="text-xs font-bold">Practice ${m.id}</div><div class="text-[11px] ${active ? "text-slate-900" : "text-slate-400"}">${ms.submitted ? `${mr.totalPts}/60 ${mr.passed ? "✓" : "↻"}` : "3L • 3H • Form • Letter"}</div></button>`; }).join("")}
             </div>
           </div>
 
-          <!-- 1. LESEN (20 ITEMS) -->
           <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-6">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 class="text-lg font-bold text-slate-900">Teil 1: Lesen — 20 Questions (30 Min • 25 Points)</h3>
-            </div>
-            ${currentExam.lesenParts.map((part, pi) => `
-              <div class="space-y-3 border-b border-slate-100 pb-5 last:border-0 last:pb-0">
-                <h4 class="text-sm font-bold text-emerald-800 bg-emerald-50 px-3 py-1.5 rounded-lg inline-block">${escHtml(part.partTitle)}</h4>
-                <div class="text-sm text-slate-800 whitespace-pre-line bg-slate-50 p-4 rounded-xl border border-slate-100 leading-relaxed">${escHtml(part.passage)}</div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  ${part.items.map((q, ii) => {
-                    const k = `${pi}_${ii}`;
-                    const chosen = ex.lesen[k];
-                    return `
-                      <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-                        <p class="text-xs font-semibold text-slate-900 mb-2">${escHtml(q.q)}</p>
-                        <div class="flex flex-wrap gap-1.5">
-                          ${q.opts.map((o, oi) => `
-                            <button type="button" data-ex-lesen="${k}" data-opt="${oi}" class="px-2.5 py-1 rounded-lg border text-xs font-semibold ${
-                              chosen === oi ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100"
-                            }">${escHtml(o)}</button>
-                          `).join("")}
-                        </div>
-                      </div>
-                    `;
-                  }).join("")}
-                </div>
-              </div>
-            `).join("")}
+            <div><h3 class="text-lg font-bold text-slate-900">Lesen • 3 practice parts</h3><p class="text-xs text-slate-500">Read each situation/text first, then answer. Questions are adapted from the app's A2 material; the official task types can vary.</p></div>
+            ${readingParts.map((part, pi) => `<div class="space-y-3 border-b border-slate-100 pb-5 last:border-0"><h4 class="text-sm font-bold text-emerald-800 bg-emerald-50 px-3 py-1.5 rounded-lg inline-block">Lesen • Teil ${pi + 1}</h4><div class="text-sm text-slate-800 whitespace-pre-line bg-slate-50 p-4 rounded-xl border border-slate-100 leading-relaxed">${escHtml(part.passage)}</div><div class="grid grid-cols-1 md:grid-cols-2 gap-3">${part.items.map((q, ii) => { const k=`${pi}_${ii}`, chosen=ex.lesen[k]; return `<div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100"><p class="text-xs font-semibold text-slate-900 mb-2">${escHtml(q.q)}</p><div class="flex flex-wrap gap-1.5">${q.opts.map((o,oi)=>`<button type="button" data-ex-lesen="${k}" data-opt="${oi}" class="px-2.5 py-1 rounded-lg border text-xs font-semibold ${chosen===oi ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100"}">${escHtml(o)}</button>`).join("")}</div></div>`; }).join("")}</div></div>`).join("")}
           </div>
 
-          <!-- 2. HÖREN (20 ITEMS) -->
           <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-6">
-            <div class="border-b border-slate-100 pb-3">
-              <h3 class="text-lg font-bold text-slate-900">Teil 2: Hören — 20 Questions (~30 Min • 25 Points)</h3>
-            </div>
-            ${currentExam.horenParts.map((part, pi) => `
-              <div class="space-y-3 border-b border-slate-100 pb-5 last:border-0 last:pb-0">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h4 class="text-sm font-bold text-sky-800 bg-sky-50 px-3 py-1.5 rounded-lg">${escHtml(part.partTitle)}</h4>
-                  <div class="flex items-center gap-2">
-                    <button type="button" data-ex-play="${pi}" class="px-3 py-1.5 rounded-lg bg-sky-500 text-slate-950 text-xs font-bold hover:bg-sky-400">Play Audio (DE)</button>
-                    <button type="button" data-ex-trans="${pi}" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold hover:bg-slate-200">Transcript</button>
-                    <span id="ex-h-status-${pi}" class="text-xs text-slate-500">Ready</span>
-                  </div>
-                </div>
-                <div id="ex-h-trans-${pi}" class="hidden p-3.5 rounded-xl bg-slate-800 text-slate-100 text-xs space-y-1">
-                  ${part.lines.map(l => `<p><strong class="text-amber-300">${escHtml(l.speaker)}:</strong> ${escHtml(l.text)}</p>`).join("")}
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  ${part.items.map((q, ii) => {
-                    const k = `${pi}_${ii}`;
-                    const chosen = ex.horen[k];
-                    return `
-                      <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-                        <p class="text-xs font-semibold text-slate-900 mb-2">${escHtml(q.q)}</p>
-                        <div class="flex flex-wrap gap-1.5">
-                          ${q.opts.map((o, oi) => `
-                            <button type="button" data-ex-horen="${k}" data-opt="${oi}" class="px-2.5 py-1 rounded-lg border text-xs font-semibold ${
-                              chosen === oi ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100"
-                            }">${escHtml(o)}</button>
-                          `).join("")}
-                        </div>
-                      </div>
-                    `;
-                  }).join("")}
-                </div>
-              </div>
-            `).join("")}
+            <div><h3 class="text-lg font-bold text-slate-900">Hören • 3 practice parts</h3><p class="text-xs text-slate-500">Replay only as often as needed for learning. In the real test, the recording rules depend on the task. Browser voices are synthetic, not official audio.</p></div>
+            ${listeningParts.map((part, pi) => `<div class="space-y-3 border-b border-slate-100 pb-5 last:border-0"><div class="flex flex-wrap items-center justify-between gap-2"><h4 class="text-sm font-bold text-sky-800 bg-sky-50 px-3 py-1.5 rounded-lg">Hören • Teil ${pi + 1}</h4><div class="flex items-center gap-2"><button type="button" data-ex-play="${pi}" class="px-3 py-1.5 rounded-lg bg-sky-500 text-slate-950 text-xs font-bold hover:bg-sky-400">Play synthetic audio</button><button type="button" data-ex-trans="${pi}" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">Transcript</button><span id="ex-h-status-${pi}" class="text-xs text-slate-500">Ready</span></div></div><div id="ex-h-trans-${pi}" class="hidden p-3.5 rounded-xl bg-slate-800 text-slate-100 text-xs space-y-1">${part.lines.map(l=>`<p><strong class="text-amber-300">${escHtml(l.speaker)}:</strong> ${escHtml(l.text)}</p>`).join("")}</div><div class="grid grid-cols-1 md:grid-cols-2 gap-3">${part.items.map((q,ii)=>{const k=`${pi}_${ii}`,chosen=ex.horen[k];return `<div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100"><p class="text-xs font-semibold text-slate-900 mb-2">${escHtml(q.q)}</p><div class="flex flex-wrap gap-1.5">${q.opts.map((o,oi)=>`<button type="button" data-ex-horen="${k}" data-opt="${oi}" class="px-2.5 py-1 rounded-lg border text-xs font-semibold ${chosen===oi ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100"}">${escHtml(o)}</button>`).join("")}</div></div>`}).join("")}</div></div>`).join("")}
           </div>
 
-          <!-- 3. SCHREIBEN (2 TASKS) -->
           <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-5">
-            <h3 class="text-lg font-bold text-slate-900">Teil 3: Schreiben — 2 Tasks (30 Min • 25 Points)</h3>
-            <div class="space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase text-amber-700">Task 1 (10 pts • 20–30 words)</span>
-                <span id="ex-wc1" class="text-xs font-bold text-slate-500">${res.wc1} words</span>
-              </div>
-              <p class="text-sm text-slate-700">${escHtml(currentExam.schreibenTeil1.prompt)}</p>
-              <textarea id="ex-s1-ta" rows="3" placeholder="Schreiben Sie hier Teil 1..." class="w-full rounded-xl border border-slate-200 p-3 text-sm">${escHtml(ex.schreiben1 || "")}</textarea>
-              <details class="text-xs"><summary class="cursor-pointer font-bold text-emerald-700">Musterlösung Teil 1</summary><p class="mt-1 p-2.5 bg-emerald-50 rounded-lg">${escHtml(currentExam.schreibenTeil1.model)}</p></details>
-            </div>
-            <div class="space-y-2 pt-3 border-t border-slate-100">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase text-amber-700">Task 2 (15 pts • 30–40 words)</span>
-                <span id="ex-wc2" class="text-xs font-bold text-slate-500">${res.wc2} words</span>
-              </div>
-              <p class="text-sm text-slate-700">${escHtml(currentExam.schreibenTeil2.prompt)}</p>
-              <textarea id="ex-s2-ta" rows="4" placeholder="Schreiben Sie hier Teil 2..." class="w-full rounded-xl border border-slate-200 p-3 text-sm">${escHtml(ex.schreiben2 || "")}</textarea>
-              <details class="text-xs"><summary class="cursor-pointer font-bold text-emerald-700">Musterlösung Teil 2</summary><p class="mt-1 p-2.5 bg-emerald-50 rounded-lg whitespace-pre-line">${escHtml(currentExam.schreibenTeil2.model)}</p></details>
-            </div>
+            <div><h3 class="text-lg font-bold text-slate-900">Schreiben • form + short letter</h3><p class="text-xs text-slate-500">In the official exam the form and short written response are part of the Lesen/Schreiben block. Check the current telc sample for exact instructions.</p></div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-4"><h4 class="text-sm font-bold text-slate-900">Teil 1 • Formular (5 points)</h4><p class="text-sm text-slate-700 my-2">${escHtml(formTask.input)}</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${formTask.fields.map((f,i)=>`<label class="text-xs font-semibold text-slate-700">${escHtml(f.label)}<input data-form-answer="${i}" value="${escHtml(ex.formAnswers?.[i] || "")}" class="mt-1 w-full rounded-lg border border-slate-200 p-2 text-sm" placeholder="Enter from the information" /></label>`).join("")}</div><details class="mt-3 text-xs"><summary class="cursor-pointer font-bold text-emerald-700">Show form answers</summary><ul class="mt-2 list-disc pl-5">${formTask.fields.map(f=>`<li>${escHtml(f.label)}: ${escHtml(f.answer)}</li>`).join("")}</ul></details></div>
+            <div class="space-y-2 pt-3 border-t border-slate-100"><div class="flex items-center justify-between"><span class="text-xs font-bold uppercase text-amber-700">Teil 2 • Short message / letter (up to 10 practice points)</span><span id="ex-wc2" class="text-xs font-bold text-slate-500">${res.wc2} words</span></div><p class="text-sm text-slate-700">${escHtml(currentExam.schreibenTeil2.prompt)}</p><textarea id="ex-s2-ta" rows="5" placeholder="Write a short message. Respond to the points in the task." class="w-full rounded-xl border border-slate-200 p-3 text-sm">${escHtml(ex.schreiben2 || "")}</textarea><details class="text-xs"><summary class="cursor-pointer font-bold text-emerald-700">Open sample answer after writing</summary><p class="mt-1 p-2.5 bg-emerald-50 rounded-lg whitespace-pre-line">${escHtml(currentExam.schreibenTeil2.model)}</p></details><label class="block text-xs font-semibold text-slate-700 mt-2">Self-assess the letter (task completion, clarity, A2 language, spelling; maximum 10)<select id="letter-rating" class="ml-2 rounded border border-slate-200 p-1">${ratingOptions(10, ex.letterRating)}</select></label><p class="text-[11px] text-slate-500">This self-rating is only a study estimate; it cannot replace a telc rater.</p></div>
           </div>
 
-          <!-- 4. SPRECHEN (3 PARTS) -->
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-3">
-            <h3 class="text-lg font-bold text-slate-900">Teil 4: Sprechen — 3 Parts (~15 Min • 25 Points)</h3>
-            ${currentExam.sprechenCards.map((label, idx) => `
-              <label class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100 cursor-pointer text-sm">
-                <input type="checkbox" data-ex-sp="${idx}" ${ex.sprechenChecks[idx] ? "checked" : ""} class="w-4 h-4 accent-slate-900" />
-                <span>${escHtml(label)}</span>
-              </label>
-            `).join("")}
-          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-3"><h3 class="text-lg font-bold text-slate-900">Sprechen • 3 tasks (practice with a partner)</h3><p class="text-xs text-slate-500">Usually a pair exam with no preparation time. The checkboxes below are a practice checklist, not a speaking grade.</p>${["Teil 1: Introduce yourself (name, origin, where you live, languages, work/study, interests). Ask your partner a follow-up question.",`Teil 2: Everyday conversation. Topic: ${escHtml(currentExam.sprechenCards?.[1] || currentExam.title)}. React, ask a question, and give a short answer.` ,`Teil 3: Plan or negotiate something together. Scenario: ${escHtml(currentExam.sprechenCards?.[2] || currentExam.title)}. Suggest a time/place, respond to your partner, and agree on the details.`].map((label,idx)=>`<label class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100 cursor-pointer text-sm"><input type="checkbox" data-ex-sp="${idx}" ${ex.sprechenChecks[idx] ? "checked" : ""} class="w-4 h-4 accent-slate-900 mt-0.5"/><span>${label}</span></label>`).join("")}<label class="block text-xs font-semibold text-slate-700">Self-assess speaking (task completion, interaction, understandable A2 language; maximum 15)<select id="speaking-rating" class="ml-2 rounded border border-slate-200 p-1">${ratingOptions(15, ex.sprechenRating)}</select></label><p class="text-[11px] text-slate-500">For useful feedback, practise with a partner and compare against the official telc rating criteria.</p></div>
 
-          <!-- Submit & Score -->
-          <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <button id="ex-submit-btn" type="button" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm transition">
-              Calculate Full Score (Mock Test ${currentExam.id})
-            </button>
-            ${ex.submitted ? `
-              <div class="p-4 rounded-xl ${res.passed ? "bg-emerald-50 border border-emerald-200" : "bg-rose-50 border border-rose-200"} flex-1">
-                <div class="text-base font-extrabold ${res.passed ? "text-emerald-800" : "text-rose-800"}">
-                  ${res.passed ? "Bestanden! (Passed)" : "Noch etwas üben (Not yet passed)"} — ${res.totalPts} / 100 Points
-                </div>
-                <div class="text-xs text-slate-700 mt-1">
-                  Lesen: ${res.lesenPts}/25 (${res.lesenCorrect}/20) • Hören: ${res.horenPts}/25 (${res.horenCorrect}/20) • Schreiben: ${res.schreibenPts}/25 • Sprechen: ${res.sprechenPts}/25
-                </div>
-              </div>
-            ` : ""}
-          </div>
-        </div>
-      `;
-
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"><button id="ex-submit-btn" type="button" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm">Calculate practice score (${currentExam.id})</button>${ex.submitted ? `<div class="p-4 rounded-xl ${res.passed ? "bg-emerald-50 border border-emerald-200" : "bg-rose-50 border border-rose-200"} flex-1"><div class="text-base font-extrabold ${res.passed ? "text-emerald-800" : "text-rose-800"}">${res.passed ? "Practice target reached" : "Keep practising"} — ${res.totalPts}/60 (${res.passed ? "36+ target" : "target 36"})</div><div class="text-xs text-slate-700 mt-1">Lesen ${res.lesenPts}/15 (${res.lesenCorrect}/${res.lesenTotal}) • Hören ${res.horenPts}/15 (${res.horenCorrect}/${res.horenTotal}) • Schreiben ${res.schreibenPts}/15 (form ${res.formCorrect}/${res.formTotal} + self-rated letter) • Sprechen ${res.sprechenPts}/15 self-rated</div><p class="text-[11px] text-slate-500 mt-1">An estimate only: form marking is simplified and writing/speaking are self-rated. It is not an official pass prediction.</p></div>` : ""}</div>
+        </div>`;
+      document.getElementById("sidebar-backdrop").classList.add("hidden");
       document.getElementById("exam-timer-toggle").addEventListener("click", () => {
-        if (examTimerInterval) {
-          clearInterval(examTimerInterval);
-          examTimerInterval = null;
-        } else {
-          examTimerInterval = setInterval(() => {
-            if (examSecondsLeft > 0) examSecondsLeft--;
-            const el = document.getElementById("exam-timer-display");
-            if (el) {
-              el.textContent = `${String(Math.floor(examSecondsLeft / 60)).padStart(2, "0")}:${String(examSecondsLeft % 60).padStart(2, "0")}`;
-            }
-          }, 1000);
-        }
+        if (examTimerInterval) { clearInterval(examTimerInterval); examTimerInterval = null; }
+        else { examTimerInterval = setInterval(() => { if (examSecondsLeft > 0) examSecondsLeft--; const el=document.getElementById("exam-timer-display"); if(el) el.textContent=`${String(Math.floor(examSecondsLeft/60)).padStart(2,"0")}:${String(examSecondsLeft%60).padStart(2,"0")}`; if(examSecondsLeft<=0){clearInterval(examTimerInterval);examTimerInterval=null;} },1000); }
         renderMockExam();
       });
-
-      main.querySelectorAll("[data-select-exam]").forEach(b => {
-        b.addEventListener("click", () => {
-          state.activeExamId = Number(b.getAttribute("data-select-exam"));
-          saveState();
-          renderMockExam();
-        });
-      });
-      main.querySelectorAll("[data-ex-lesen]").forEach(b => {
-        b.addEventListener("click", () => {
-          ex.lesen[b.getAttribute("data-ex-lesen")] = Number(b.getAttribute("data-opt"));
-          saveState();
-          renderMockExam();
-        });
-      });
-      main.querySelectorAll("[data-ex-horen]").forEach(b => {
-        b.addEventListener("click", () => {
-          ex.horen[b.getAttribute("data-ex-horen")] = Number(b.getAttribute("data-opt"));
-          saveState();
-          renderMockExam();
-        });
-      });
-      main.querySelectorAll("[data-ex-play]").forEach(b => {
-        b.addEventListener("click", () => {
-          const pi = Number(b.getAttribute("data-ex-play"));
-          playDialogueLines(currentExam.horenParts[pi].lines, null, `ex-h-status-${pi}`);
-        });
-      });
-      main.querySelectorAll("[data-ex-trans]").forEach(b => {
-        b.addEventListener("click", () => {
-          const pi = Number(b.getAttribute("data-ex-trans"));
-          document.getElementById(`ex-h-trans-${pi}`).classList.toggle("hidden");
-        });
-      });
-      document.getElementById("ex-s1-ta").addEventListener("input", e => {
-        ex.schreiben1 = e.target.value;
-        saveState();
-        document.getElementById("ex-wc1").textContent = `${wordCount(ex.schreiben1)} words`;
-      });
-      document.getElementById("ex-s2-ta").addEventListener("input", e => {
-        ex.schreiben2 = e.target.value;
-        saveState();
-        document.getElementById("ex-wc2").textContent = `${wordCount(ex.schreiben2)} words`;
-      });
-      main.querySelectorAll("[data-ex-sp]").forEach(cb => {
-        cb.addEventListener("change", () => {
-          ex.sprechenChecks[Number(cb.getAttribute("data-ex-sp"))] = cb.checked;
-          saveState();
-        });
-      });
-      document.getElementById("ex-submit-btn").addEventListener("click", () => {
-        ex.submitted = true;
-        saveState();
-        renderMockExam();
-      });
+      main.querySelectorAll("[data-select-exam]").forEach(b=>b.addEventListener("click",()=>{state.activeExamId=Number(b.getAttribute("data-select-exam"));examSecondsLeft=70*60;saveState();renderMockExam();}));
+      main.querySelectorAll("[data-ex-lesen]").forEach(b=>b.addEventListener("click",()=>{ex.lesen[b.getAttribute("data-ex-lesen")]=Number(b.getAttribute("data-opt"));saveState();renderMockExam();}));
+      main.querySelectorAll("[data-ex-horen]").forEach(b=>b.addEventListener("click",()=>{ex.horen[b.getAttribute("data-ex-horen")]=Number(b.getAttribute("data-opt"));saveState();renderMockExam();}));
+      main.querySelectorAll("[data-ex-play]").forEach(b=>b.addEventListener("click",()=>{const pi=Number(b.getAttribute("data-ex-play"));playDialogueLines(listeningParts[pi].lines,null,`ex-h-status-${pi}`);}));
+      main.querySelectorAll("[data-ex-trans]").forEach(b=>b.addEventListener("click",()=>document.getElementById(`ex-h-trans-${b.getAttribute("data-ex-trans")}`).classList.toggle("hidden")));
+      main.querySelectorAll("[data-form-answer]").forEach(inp=>inp.addEventListener("input",()=>{if(!ex.formAnswers)ex.formAnswers={};ex.formAnswers[inp.getAttribute("data-form-answer")]=inp.value;saveState();}));
+      const letter=document.getElementById("ex-s2-ta"); letter.addEventListener("input",e=>{ex.schreiben2=e.target.value;saveState();document.getElementById("ex-wc2").textContent=`${wordCount(ex.schreiben2)} words`;});
+      document.getElementById("letter-rating").addEventListener("change",e=>{ex.letterRating=Number(e.target.value);saveState();});
+      document.getElementById("speaking-rating").addEventListener("change",e=>{ex.sprechenRating=Number(e.target.value);saveState();});
+      main.querySelectorAll("[data-ex-sp]").forEach(cb=>cb.addEventListener("change",()=>{ex.sprechenChecks[Number(cb.getAttribute("data-ex-sp"))]=cb.checked;saveState();}));
+      document.getElementById("ex-submit-btn").addEventListener("click",()=>{ex.submitted=true;saveState();renderMockExam();});
     }
+
     // =========================================================================
     // NAVIGATION & MODAL HANDLERS
     // =========================================================================
@@ -7983,10 +7889,12 @@
       if (state.activeView === "dashboard") renderDashboard();
       else if (state.activeView === "chapter") renderChapter();
       else if (state.activeView === "exam") renderMockExam();
+      else if (state.activeView === "coverage") renderCoverage();
       if (window.lucide) lucide.createIcons();
     }
 
-    window.addEventListener("DOMContentLoaded", renderAll);
+    window.addEventListener("DOMContentLoaded", () => { applyTheme(localStorage.getItem(THEME_KEY) === "dark"); renderAll(); });
+    document.getElementById("theme-toggle-btn").addEventListener("click", () => applyTheme(!document.body.classList.contains("dark-mode")));
   </script>
 </body>
 </html>
